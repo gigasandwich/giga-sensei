@@ -1,0 +1,7 @@
+{
+  "name": "giga-sensei",
+  "version": "0.2.0",
+  "description": "Use a coding agent as a tutor, not a code vending machine. Hints before answers, reviews without rewrites, teaching you to read vibecoded code, and short visual explainers. Optional strict mode blocks the agent from editing your source files.",
+  "license": "MIT",
+  "keywords": ["learning", "tutor", "education", "anti-vibecoding", "code-review"]
+}

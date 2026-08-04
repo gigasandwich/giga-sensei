@@ -1,0 +1,14 @@
+{
+  "name": "giga-sensei",
+  "description": "Learn to code with an AI agent instead of letting it code for you.",
+  "owner": {
+    "name": "giga-sensei"
+  },
+  "plugins": [
+    {
+      "name": "giga-sensei",
+      "source": "./",
+      "description": "Tutor output style, review/understand/unvibe/visualize skills, and an optional strict mode that blocks source edits."
+    }
+  ]
+}
