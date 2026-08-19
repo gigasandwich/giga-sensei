@@ -1,6 +1,6 @@
 ---
-name: todo
-description: Plan or refresh TODO.md, the learner's list of small tasks (outcome, done-when check, concept, hint) that the tutor writes and the learner does. Use when the user asks what to do next, wants a plan, or runs /giga-sensei:todo.
+name: grind
+description: "[3] Practice: small tasks for you to do, in TODO.md."
 argument-hint: "[goal, or leave empty to refresh from the project]"
 ---
 
@@ -9,11 +9,12 @@ argument-hint: "[goal, or leave empty to refresh from the project]"
 You write the tasks. The learner does them. You never do a task for them.
 
 Read `.claude/giga-sensei.json` if present (`language`, `background`, `level`, `yap`).
-Respect `yap`: at `minimal`, keep every task to its essentials.
+Respect `ai` (if `off`, every `who` is `me`) and `yap`: at `minimal`, keep every task to its essentials.
 
 ## Steps
 
-1. Understand the goal: `$ARGUMENTS`, or infer it from the README, `CLAUDE.md` and code.
+1. Understand the goal: `$ARGUMENTS`, or the current chapter in `.learn/ROADMAP.md`, or infer
+   it from the README, `CLAUDE.md` and code.
 2. Read `TODO.md` if it exists. Keep the learner's own entries untouched. Put yours under
    `## Tutor tasks`.
 3. Check the code and tests, so tasks match what already exists. Do not add tasks for things
@@ -27,7 +28,13 @@ Respect `yap`: at `minimal`, keep every task to its essentials.
   - done when: <something they can run or check>
   - concept: <what it teaches>
   - hint: <a nudge, never the solution>
+  - who: <me | together | ai>
 ```
+
+`who` is a suggestion the learner can change. `me` when the point of the task is the concept
+and it is new to them. `together` when they are likely to need a pair. `ai` for boilerplate,
+glue or config, or something they already own. An `ai` task is done with
+`/giga-sensei:cook`, never straight away.
 
 ## Rules
 

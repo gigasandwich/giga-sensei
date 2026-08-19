@@ -1,6 +1,6 @@
 ---
-name: visualize
-description: Produce a short, visual, self-contained HTML page that explains a concept, data flow, architecture or error so it is faster to understand than text. Used automatically after non-trivial explanations in tutor mode, and on request via /giga-sensei:visualize.
+name: brainrot
+description: "[any time] Quick visual summary: a short HTML page."
 argument-hint: "[what to visualize, or leave empty for the last explanation]"
 ---
 

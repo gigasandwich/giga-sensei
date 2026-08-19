@@ -1,6 +1,6 @@
 ---
-name: review
-description: Critique the learner's code for idiom, correctness, ownership or resource handling, and design WITHOUT rewriting it. Use when the user says "review", "critique my code", or asks what is wrong with something they wrote.
+name: roast
+description: "[4] Check: critique your code without rewriting it."
 argument-hint: "[file, folder, or leave empty for recent changes]"
 ---
 

@@ -8,7 +8,7 @@
     {
       "name": "giga-sensei",
       "source": "./",
-      "description": "Tutor output style, review/understand/unvibe/visualize skills, and an optional strict mode that blocks source edits."
+      "description": "Learn quickly with any coding agent: roadmap, explanations, tasks, roasts, quizzes, and an AI-use gate. Optional strict mode blocks source edits."
     }
   ]
 }

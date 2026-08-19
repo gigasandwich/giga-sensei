@@ -1,6 +1,6 @@
 ---
 name: yap
-description: Show or change how much the tutor talks. minimal = shortest replies (some helpful details are left out on purpose), normal = all necessary details. Use when the user runs /giga-sensei:yap or says the tutor talks too much or too little.
+description: Set reply length: minimal (shortest, some details left out) or normal.
 argument-hint: "[minimal | normal]"
 disable-model-invocation: true
 ---
@@ -11,7 +11,9 @@ disable-model-invocation: true
 
 - With a valid argument: set `"yap"` to it in `.claude/giga-sensei.json` (create the file
   with just that key if it does not exist, keep other keys), and confirm in one line.
-- With no argument: show the current level and what each level means, in two lines.
+- With no argument: use the `AskUserQuestion` tool (load it with ToolSearch if needed) with
+  one question and two options, Normal and Minimal, with the current level marked, then
+  apply the pick. If the tool is unavailable, show the current level in one line.
 - Anything else: say the two valid values.
 
 Meaning, to say when switching:

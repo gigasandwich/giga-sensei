@@ -1,112 +1,80 @@
 # giga-sensei
 
-A [Claude Code](https://claude.com/claude-code) plugin that turns your coding agent into a **tutor**, not a code vending machine.
+Learn something quick with AI, and still be able to play with the codebase one week later.
 
-You can still ask it anything. It just won't hand you the answer to your own exercise before you've had a go.
+Works with any coding agent, starting with [Claude Code](https://claude.com/claude-code). Code written by you or not: if it wasn't, the AI explains it until you can defend it. And when you do let the AI write, it first makes you explain the idea.
 
-## What you get
+## Why
 
-| Piece | What it does |
-|---|---|
-| **`tutor` output style** | Always-on teaching behavior: hints before answers, errors explained but not fixed, comparisons to languages you already know, no editing your source files. |
-| **`/giga-sensei:setup`** | One short form (what you're learning, what you know, yap level, strict mode) saved to a small profile. |
-| **`TODO.md` task list** | The tutor writes small tasks (outcome, "done when" check, concept, hint) and you do them. No `TODO(human)` blanks inside your code, and never the solution. `/giga-sensei:todo` plans or refreshes it. |
-| **Yap level** | `/giga-sensei:yap minimal` for the shortest replies (it warns you that some helpful details are left out; say "more" to expand), or `normal` for all necessary details. |
-| **`/giga-sensei:review`** | Critique your code for idiom, correctness, ownership and design, **without rewriting it**. |
-| **`/giga-sensei:understand`** | Learn how a codebase works (including a vibecoded one) by predicting, tracing flows and answering check questions. |
-| **`/giga-sensei:unvibe`** | Take code you didn't write and make it yours: you explain it, the gaps get probed, you rewrite it. |
-| **`/giga-sensei:visualize`** | A short, self-contained HTML page that explains an idea visually. Generated automatically after non-trivial explanations in tutor mode. |
-| **Strict mode** *(optional)* | A hook that blocks the agent from editing your source files, so the rule is enforced, not just requested. |
+Code you didn't write is code you don't understand. Struggling a bit is how concepts stick. The AI explains, roasts, quizzes and plans. You decide who types.
 
 ## Install
 
 ```
 /plugin marketplace add <your-github-user>/giga-sensei
 /plugin install giga-sensei@giga-sensei
+/giga-sensei:lock-in
+/output-style        # pick giga-sensei:tutor
 ```
 
-Then, in the project you are learning in:
+## The path
 
-```
-/giga-sensei:setup
-/output-style        # pick "tutor" from giga-sensei
-```
+Commands are prefixed with `/giga-sensei:`. Steps 1 to 5 repeat per chapter.
 
-That's it. Ask questions, write your code, say "review" when you want a critique.
+| | Command | What it does |
+|---|---|---|
+| **1** | `lock-in` | Start here. Pick what you wanna learn, answer a few selects, get a roadmap you approve. |
+| **2** | `no-cap` | Learn it. The real what / why / how of a chapter or of code, yours or AI's. Also takes you through code you can't explain yet. |
+| **3** | `grind` | Practice. Small tasks for you in `TODO.md` (outcome, done-when, concept, hint). Never the solution. |
+| **4** | `roast` | Check. Critique your code without rewriting it. |
+| **5** | `quiz` | Lock it in. Tests what stuck, now or a week later. |
+| any | `cook` | Let the AI write it, after you prove you get the idea. |
+| any | `brainrot` | Quick visual summary, a short offline HTML page in `.learn/visuals/`. |
+| any | `yap` | `minimal` (shortest replies, say "more") or `normal`. |
 
-## How a session looks
+See [example.md](example.md) for a full session.
 
-1. You hit a compiler error. The tutor says what the error means and which concept is behind it, and asks a question that points at the cause. You fix it.
-2. You ask for a concept ("why can't I use this value twice?"). You get a short answer, a name for the concept, a standalone example on *different* code, and a visual in `.learn/visuals/`.
-3. You say **review**. You get 5 to 8 findings grouped by severity, each ending with a question. Nothing is rewritten.
-4. You inherit a messy AI-generated module. `/giga-sensei:unvibe` has you explain it chunk by chunk, then rewrite it yourself. Progress is tracked in `.learn/ownership.md`.
+## When to use AI
 
-If you really want an answer, ask for it plainly. The tutor gives it, with the reasoning. The rule is about *your code*, not about concepts.
+`lock-in` asks who writes code by default. It is saved as `ai` in `.claude/giga-sensei.json`.
 
-## Understanding vibecoded codebases
+| `ai` | Meaning |
+|---|---|
+| `off` | Hands-off. The AI hints, explains and reviews, and strict mode blocks source edits. |
+| `ask` | Default. The AI writes only through `cook`, after you explain the idea in your own words, write pseudocode, or predict an example. |
+| `free` | The AI may write, but names the idea first, checks you follow, and explains after. |
 
-Vibecoding got you something that runs but that you can't explain? Two skills are for that:
-
-- **`understand`** builds a mental model: a short map, one flow traced end to end, prediction questions before reveals, and a reading order. It also flags things to be suspicious of: dead code, layers that only forward calls, copy-paste, swallowed errors, tests that cannot fail.
-- **`unvibe`** moves ownership of specific chunks to you and records which parts you own, partly own, or don't yet.
-
-## Visual explainers
-
-After a non-trivial explanation the tutor writes a single offline HTML file (inline CSS and SVG, no network) to `.learn/visuals/`, with one diagram, a few callouts and an optional exercise, and mentions the path. Open it in a browser. Add `.learn/` to `.gitignore` (`setup` does this for you).
+Rule of thumb: if the point of the task is the concept, you type it. Boilerplate, glue, config, or things you already own are fine for `cook`. Every AI-written chunk is logged in `.learn/ownership.md`, and `quiz` asks about the ones you didn't understand first. Say "just do it" at the gate and it writes anyway, but marks it.
 
 ## Strict mode
 
-Instructions can be forgotten. A hook can't.
-
-Set `"strict": true` in `.claude/giga-sensei.json` (or say yes during setup). A `PreToolUse` hook then blocks Write, Edit, MultiEdit and NotebookEdit on source-code files in your project. It still allows notes and visuals under `.learn/`, config under `.claude/`, and non-code files such as docs.
+Set `"strict": true` in `.claude/giga-sensei.json` (`lock-in` does this for `ai: off`). Needs Node.js (without it, nothing is blocked). A hook blocks edits to source files, but only through the edit tools, so it is not a sandbox: shell writes are not covered. Allowed: `.learn/`, `.claude/`, non-code files.
 
 ```json
 {
   "language": "Rust",
   "background": "Java, Python",
   "level": "beginner",
+  "learn": "mix",
   "yap": "normal",
-  "strict": true,
+  "ai": "ask",
+  "strict": false,
   "allowPaths": ["docs/"],
   "extraProtectedExtensions": ["tf"]
 }
 ```
 
-Limits, stated plainly:
-- Needs **Node.js** on your machine. Without it the hook fails and does *not* block anything.
-- It guards the file-editing tools. An agent could still write files through the shell. The tutor style tells it not to, and the block message says so, but this is not a sandbox.
-- It decides by file extension, so a code file with an unusual extension needs `extraProtectedExtensions`.
+## Where things live
 
-## Who this is for
+- `.learn/ROADMAP.md`: your roadmap and what each chapter taught.
+- `.learn/ownership.md`: what you own, and what AI wrote that you don't yet.
+- `.learn/project.md`: what the AI learned about your existing project.
+- `.learn/visuals/`: the `brainrot` pages.
+- A start-of-session line tells you where you are, e.g. `"Python", chapter 2/5, 2 chunks not owned yet`.
 
-People who want to get good at programming with an AI around. If you want an agent that ships features for you, this is the opposite of what you need, and that's the point.
+## Built with itself
 
-## Yes, recursively
-
-This repo has also been maintained using this plugin. I vibecoded it first, to make it teach me, and then I learned from it.
-
-## How using it improved it
-
-The plugin is improved by using it on a real project (a Rust Pomodoro timer):
-
-- **v0.2.0:** the first `setup` run was too wordy, so setup is now a short form and there is
-  a **yap level** (`minimal` / `normal`). The style's description in the `/output-style` list
-  was reworded to match the built-in ones. Tasks now live in a **`TODO.md`** instead of
-  blanks inside the code.
-
-## Layout
-
-```
-.claude-plugin/plugin.json        plugin manifest
-.claude-plugin/marketplace.json   makes this repo installable as a marketplace
-output-styles/tutor.md            the tutor behavior
-skills/setup|review|understand|unvibe|visualize|todo|yap/SKILL.md
-hooks/hooks.json, hooks/guard.js  optional strict mode
-```
-
-## Status
-
-Early (v0.2.0). Expect rough edges, and tell me where the tutor got it wrong.
+This repo is maintained with this plugin. I vibecoded it first, to make it teach me, then I learned from it.
 
 ## License
 
