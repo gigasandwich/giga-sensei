@@ -11,7 +11,7 @@ only way to find out what they forgot, so test it.
 
 Read `.claude/giga-sensei.json` (`yap`, `background`), `.learn/ROADMAP.md` (the `Core:` and
 `Saw:` lines), `.learn/ownership.md` and `TODO.md` (finished tasks). If there is nothing to draw
-from, say so in one line and suggest `/giga-sensei:lock-in`.
+from, say so in one line and suggest `/giga-sensei`.
 
 ## Pick what to ask, in this order
 

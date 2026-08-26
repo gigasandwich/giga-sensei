@@ -12,10 +12,10 @@ the understanding gate.
 
 Read `.claude/giga-sensei.json`.
 
-- `ai: off`: do not write. Say it in one line, and that they can switch with
-  `/giga-sensei:lock-in`. Offer a hint instead.
-- `ai: ask` or `free`: run the gate below. If `strict` is `true`, the hook blocks source edits:
-  tell them to set `"strict": false` for this, do not look for a workaround.
+- `strict: true`: do not write, the hook blocks source edits. Say it in one line, and that they
+  can switch with `/giga-sensei:let-him-cook on`. Offer a hint instead. Do not look for a
+  workaround.
+- `strict` is `false` or missing: run the gate below.
 
 Task: `$ARGUMENTS`, or the task they just mentioned.
 

@@ -2,11 +2,11 @@
 
 A made-up session showing the intended flow. Commands are prefixed with `/giga-sensei:` in real use. Lines starting with **You:** are you, **AI:** is the agent.
 
-The path: `lock-in` → `no-cap` → `grind` → `roast` → `quiz`. `cook`, `brainrot` and `yap` work any time.
+The path: `giga-sensei` → `no-cap` → `grind` → `roast` → `quiz`. `cook`, `brainrot` and `yap` work any time.
 
 ---
 
-## 1. `/lock-in`: say what you wanna learn
+## 1. `/giga-sensei`: say what you wanna learn
 
 Most questions are selects. Pick an option with the arrow keys, or choose the last one, **Other**, and type your own answer. One question per screen.
 
@@ -39,14 +39,6 @@ You pick **A programming language**. With so many languages, there is no select 
 ```
 
 ```
-? When there's code to write, who writes it by default?
-    Me. AI only hints and explains          (hands-off)
-  > Ask me each time
-    AI cooks, after I explain the idea first
-    Other: tell me what you want
-```
-
-```
 ? Goal, in one sentence: "Build an expense-tracking CLI in Python that saves to a file."
   > Yes, that's it
     Close, but let me reword it
@@ -73,7 +65,7 @@ Then the roadmap, saved to `.learn/ROADMAP.md`:
 
 Optional chapters get their own select when you reach them: `Do it`, `Skip for now`, `Other`.
 
-Next session, you see `lock-in: "expense CLI", chapter 1/7` at the start. Nothing to re-explain.
+Next session, you see `giga-sensei: "expense CLI", chapter 1/7` at the start. Nothing to re-explain.
 
 ---
 
@@ -187,4 +179,4 @@ Misses go back onto `/grind` as new tasks, and the chunk stays `partly` until yo
 
 - `/yap minimal` for short replies (say "more" to expand one point).
 - `/brainrot` for a short visual of what was just explained.
-- Strict mode (`"strict": true` or `ai: off`) if you want the hook to block source edits too.
+- `/let-him-cook off` if you want the hook to block source edits (strict mode).

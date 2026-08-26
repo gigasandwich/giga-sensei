@@ -1,10 +1,10 @@
 ---
-name: lock-in
-description: "[1] Start here: say what you wanna learn, get a roadmap."
+name: giga-sensei
+description: "[start] Set up, then keep going: pick a goal, get a roadmap, learn chapter by chapter."
 disable-model-invocation: true
 ---
 
-# Lock in: pick a goal, get a roadmap
+# Giga Sensei: set up, then keep going
 
 Be brief. Ask with selects, one topic at a time. Never guess an answer from other files.
 
@@ -16,17 +16,29 @@ unavailable, fall back to short numbered lists.
 
 - If `.learn/ROADMAP.md` has `status: approved`, show a one-line summary (topic, chapter k/N)
   and ask: **Continue it** / **Change my settings** / **Start a new topic** / Other. Continue
-  means: stop here and tell them to run `/giga-sensei:no-cap`.
+  means: run the `no-cap` skill now (teach the chapter at `current`), do not make them type another command.
 - If `.claude/giga-sensei.json` exists, keep it and ask only what they want to change.
 
 ## 1. What do you wanna learn?
 
-Question: "What do you wanna learn?" Options:
+If the folder has source files, first ask "What do you wanna learn?" with options:
 - A programming language
-- Understand the code in this repo (offer only if the folder has source files)
+- Understand the code in this repo
 
-If they pick **A programming language**, do not offer a list, there are too many. Ask in plain
-text: "Which language? (type any) and what do you want to build with it, if you know?"
+If the folder has no source files, skip that question and go straight to the language select.
+
+Language select: question "Which language do you wanna learn?" with 3 or 4 common options
+(for example Python, JavaScript / TypeScript, Rust, Go), and put a language the folder name
+suggests first, marked "(Recommended)". A select needs at least 2 options, so never reduce it
+to one. The automatic "Other" lets them type any language.
+
+Project select, right after: question "What do you wanna build with <language>?" with 3 or 4
+project types that fit that language (Rust: a CLI app, a web server, a game, a systems tool;
+Python: a script or CLI, a web app, a data tool; JavaScript / TypeScript: a website, an API, a
+CLI), plus **Not sure yet, just learn the language**. "Other" lets them describe their own
+idea. Keep the answer as the seed of the goal: step 5 narrows it into one sentence (for
+example "a CLI app in Rust") and must not ask the same thing again. If they chose "Not sure
+yet", step 5 offers goals instead.
 
 ## 2. Who they are
 
@@ -39,19 +51,17 @@ a 1-to-10 rating. Example for Python:
 | Know | Languages you already know? (multi-select) | Java, Python, JavaScript / TypeScript, C / C++ |
 | Learn | How do you like to learn? | Code first, then explain; Explanation first, then code; A mix |
 
-## 3. How AI is used
+## 3. How much to talk
 
-One call, two questions:
+One question:
 
 | Header | Question | Options |
 |---|---|---|
-| AI | When there is code to write, who writes it by default? | Me. AI only hints, explains and reviews (hands-off); Ask me each time (Recommended); AI cooks, after I explain the idea first |
-| Yap | How much should I talk? | Normal: all needed details; Minimal: shortest replies, some helpful details left out (say "more") |
+| Yap | How much should I talk? | Minimal (Recommended): shortest replies, and I ask before going deeper on a topic; Normal: all details every time, it yaps a lot |
 
-Map the AI answer to `ai`: `off`, `ask`, `free`. Explain in one line what it means:
-`off` = the AI never writes source (a hook enforces it), `ask` = it writes only through
-`/giga-sensei:cook` after you explain the idea, `free` = it may write, but still checks first
-and explains.
+Do not ask about AI use. `strict` starts as `false` (the AI writes only through
+`/giga-sensei:cook`, after you explain the idea). Mention in one line that
+`/giga-sensei:let-him-cook off` makes the AI never write source.
 
 ## 4. Existing project
 
@@ -72,8 +82,13 @@ and the last ~20 commits. Write `.learn/project.md` with `## Stack`, `## Structu
    hits something they already know. 4 to 8 chapters, each one line: number, title,
    `(required)` or `(optional)`, and what they can do at the end. Last chapter reaches the goal.
    For a project goal, end with a `Build:` chapter.
-4. Show it and ask: **Approve** / **Remove a chapter** / **Add something** / Other. Revise until
-   approved.
+4. Save the draft to `.learn/ROADMAP.md` with `status: draft` first, so the learner can open it.
+   Then ask: **Approve** / **Remove a chapter** / **Add something** / Other. The learner often
+   sees only the question dialog, not your chat text before it. So the question text itself must
+   list the chapters, and every option (Approve, Remove, Add) must carry the full list in its
+   `preview`, because the preview only shows on the focused option. Never
+   rely on a message sent before the question. If they pick Remove or Add, ask a follow-up
+   question that names the chapters. Revise until approved, then set `status: approved`.
 
 Write `.learn/ROADMAP.md`:
 
@@ -108,21 +123,21 @@ needed more practice...) line under a chapter when it closes. `/giga-sensei:quiz
   "level": "beginner",
   "learn": "mix",
   "yap": "normal",
-  "ai": "ask",
   "strict": false
 }
 ```
 
 `level` is `beginner`, `some` or `comfortable`. `learn` is `code-first`, `explain-first` or
-`mix`. `strict` is `true` when `ai` is `off`, otherwise `false`. Optional keys they can add by
+`mix`. `strict` stays as it is if already set, otherwise `false`. Optional keys they can add by
 hand: `allowPaths` and `extraProtectedExtensions` (see strict mode in the README).
 
 Make sure `.learn/` is in `.gitignore` (create it if needed, no duplicate line).
 
-## 7. Finish in at most 3 lines
+## 7. Finish in at most 3 lines, then start
 
-- Next: `/output-style` then `giga-sensei:tutor`, then `/giga-sensei:no-cap` for chapter 1.
+- One-time tip: `/output-style` then `giga-sensei:tutor`.
 - Only if yap is `minimal`: some helpful details will be left out.
 - Only if strict is on: check `node --version`.
 
-Do not list the commands.
+Do not list the commands. Then run the `no-cap` skill right away for chapter 1, without asking
+the learner to type anything.

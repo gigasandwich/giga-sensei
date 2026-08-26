@@ -12,14 +12,14 @@ disable-model-invocation: true
 - With a valid argument: set `"yap"` to it in `.claude/giga-sensei.json` (create the file
   with just that key if it does not exist, keep other keys), and confirm in one line.
 - With no argument: use the `AskUserQuestion` tool (load it with ToolSearch if needed) with
-  one question and two options, Normal and Minimal, with the current level marked, then
-  apply the pick. If the tool is unavailable, show the current level in one line.
+  one question and two options, Minimal (Recommended) first, then Normal ("it yaps a lot"),
+  with the current level marked, then apply the pick. If the tool is unavailable, show the current level in one line.
 - Anything else: say the two valid values.
 
 Meaning, to say when switching:
-- **normal**: all details needed to understand are included, no filler.
-- **minimal**: shortest useful replies. Some details that might help are left out on
-  purpose, and "more" expands one point.
+- **minimal** (recommended): shortest useful replies. Some details are left out on purpose,
+  and the tutor asks whether you want to dive deeper into a named topic ("more" works too).
+- **normal**: all details needed to understand are included every time. It yaps a lot.
 
 When switching to `minimal`, always include that warning. The new level applies from your
 next reply, so make this reply follow it.
