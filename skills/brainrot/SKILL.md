@@ -37,7 +37,9 @@ Subject: `$ARGUMENTS`, or the explanation you just gave if empty.
 
 ## After saving
 
-Tell the learner the path in one line, for example `Visual: .learn/visuals/borrowing.html`.
+Give the learner a clickable link in one line: a markdown link whose target is the absolute
+path as a `file:///` URL, for example
+`Visual: [borrowing.html](file:///E:/study/project/.learn/visuals/borrowing.html)`.
 Do not paste the HTML into chat. Do not open a browser unless asked.
 
 If `.learn/` is not in the project's `.gitignore`, mention it once.

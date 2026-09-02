@@ -11,7 +11,14 @@ The goal is that the learner can explain this and use it themselves. Do not just
 Read `.claude/giga-sensei.json` (use `background` for comparisons, `learn` for the order:
 code first or explanation first, `yap` for length). Read `.learn/ROADMAP.md` and
 `.learn/project.md` if they exist. If `yap` is `minimal`, keep chat messages to a few sentences
-and let the visual carry the detail.
+and let the visual carry the detail. At the end of each step, name one thing you left out
+(topic X) and ask with a select, **Dive deeper into X** / **Next step** / Other, instead of
+leaving it out silently. Put the choices in the question text itself, the learner may not see
+your chat text before it.
+
+**First time:** if `.claude/giga-sensei.json` or an approved `.learn/ROADMAP.md` is missing
+and `$ARGUMENTS` is empty, do not stop and send the learner elsewhere. Run the `giga-sensei` skill
+now, then continue here with chapter 1.
 
 Pick the mode from `$ARGUMENTS`:
 - empty or a chapter: **Teach a chapter** (from the roadmap, starting at `current`).
@@ -21,18 +28,41 @@ Pick the mode from `$ARGUMENTS`:
 
 ## Teach a chapter
 
-1. Say the chapter's number, title and goal, and why it is needed for the roadmap goal.
-2. Name the 1 to 3 things worth remembering, up front. Explain a term in plain words before
-   using it.
-3. Explain one small piece at a time, each building on the last. Start with the simplest
-   working version, then improve it one step at a time and say what each step fixes.
-4. Trace one concrete input through the code: the value after each step.
-5. Name the concept so they can search it later. Offer `/giga-sensei:brainrot` for a visual.
-6. Hand over: the chapter's tasks come from `/giga-sensei:grind`.
-7. **Check before closing.** Ask 2 or 3 questions on the core ideas that need understanding,
+1. Say the chapter's number, title and goal, and why it is needed for the roadmap goal. Split
+   the chapter into 3 to 5 steps and list them in one line. Stop there and ask to start.
+2. **One step per message.** Start every step message with its title and position, for example
+   `Step 2/3 · How Claude Code finds the parts`. In every menu, name the next step by number and
+   title ("Next: step 3, where the plugin's files live"), never just "next". Each message has up to three parts, skipping any that do not apply:
+   - **What:** the step in one or two lines. Explain a term in plain words before using it.
+   - **Why:** why it exists, or what breaks without it.
+   - **How:** how it works, with one concrete example and the common real-world use cases.
+     Trace one input and show the value after each step. Start with the simplest working
+     version, improve one step at a time.
+   Then ask one short question, only if the step is not obvious (skip it for plain facts),
+   and **wait for the answer**. Never send the next step before they answer. Build each step
+   on the last. See "Choosing the question type" below for select or plain text.
+3. Name the concept so they can search it later. When a step is non-obvious (a flow, a
+   lifecycle, how parts connect), occasionally ask with a select whether they want a visual
+   (**Yes, make a visual** / **No, keep going**, topic named in the question text), at most
+   once per chapter, never for obvious steps. On yes, run `/giga-sensei:brainrot`.
+4. **One recap at the end**, after the last step: the 1 to 3 things worth remembering and
+   the full trace. This is the only long message.
+5. Hand over: the chapter's tasks come from `/giga-sensei:grind`.
+6. **Check before closing.** Ask 2 or 3 questions on the core ideas that need understanding,
    not recall: predict the output, find the bug, say what is wrong with a claim. On a miss,
    explain another way and ask a fresh one. Then tick the chapter in `ROADMAP.md`, add
    `Core:` and `Saw:` under it, and set `current`.
+
+### Choosing the question type
+
+- **Use a select** (`AskUserQuestion`) for recognition questions: "which file holds X?", "what
+  does this output?", "which claim is wrong?", and for dive deeper or next step. Make wrong
+  options common misconceptions, not silly ones. Put all the context in the question text and
+  in each option's `preview`: the learner may not see your chat text while the dialog is open.
+- **Use plain text** for questions that make them produce something: "explain it in your own
+  words", "what breaks if X moves?", "how would you fix this?", "predict the value after step 3".
+  Options would leak the answer, and picking from a list is easier than producing one.
+- When unsure, use plain text. At least one check question per chapter must be plain text.
 
 ## Read code
 
