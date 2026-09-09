@@ -1,0 +1,23 @@
+{
+  "name": "giga-sensei",
+  "version": "0.6.7",
+  "description": "Learn something quick with AI, and still be able to play with the codebase a week later WITHOUT AI. A roadmap, real explanations, tasks, roasts, quizzes, visual explainers for the non-obvious parts, and a gate that makes you explain an idea before the AI implements it. Optional strict mode blocks the agent from editing your source files.",
+  "author": {
+    "name": "gigasandwich",
+    "url": "https://github.com/gigasandwich"
+  },
+  "homepage": "https://github.com/gigasandwich/learn-dont-vibe#readme",
+  "repository": "https://github.com/gigasandwich/learn-dont-vibe",
+  "license": "MIT",
+  "keywords": [
+    "learning",
+    "tutor",
+    "education",
+    "anti-vibecoding",
+    "code-review",
+    "claude-code-plugin",
+    "codex-plugin"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "giga-sensei",
+  "interface": {
+    "displayName": "giga-sensei"
+  },
+  "plugins": [
+    {
+      "name": "giga-sensei",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Learning"
+    }
+  ]
+}

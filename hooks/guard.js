@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // giga-sensei strict mode.
 //
-// Runs before every Write/Edit/MultiEdit/NotebookEdit call. If the learner turned strict mode
+// Runs before every Write/Edit/MultiEdit/NotebookEdit (or Codex apply_patch) call. If the learner turned strict mode
 // on (.claude/giga-sensei.json -> "strict": true), edits to source-code files are blocked
 // so only the learner can change them. Everything else is allowed.
 //
@@ -52,6 +52,22 @@ function loadProfile(startDir) {
   }
 }
 
+// Paths a tool call would write. Claude Code tools carry a file_path. Codex's apply_patch
+// carries the patch text in tool_input.command, with lines like "*** Update File: src/a.py".
+function collectPaths(input, cwd) {
+  const ti = input.tool_input || {};
+  const direct = ti.file_path || ti.notebook_path;
+  if (direct) return [direct];
+  if (typeof ti.command === "string") {
+    const out = [];
+    for (const m of ti.command.matchAll(/^\*\*\* (?:Add|Update|Delete) File: (.+)$/gm)) {
+      out.push(path.resolve(cwd, m[1].trim()));
+    }
+    return out;
+  }
+  return [];
+}
+
 function main() {
   let input;
   try {
@@ -60,26 +76,15 @@ function main() {
     process.exit(0);
   }
 
-  const filePath =
-    (input.tool_input && (input.tool_input.file_path || input.tool_input.notebook_path)) || "";
-  if (!filePath) process.exit(0);
+  const cwd = input.cwd || process.cwd();
+  const filePaths = collectPaths(input, cwd);
+  if (filePaths.length === 0) process.exit(0);
 
-  const found = loadProfile(input.cwd || process.cwd());
+  const found = loadProfile(cwd);
   if (!found || found.profile.strict !== true) process.exit(0);
 
-  const target = norm(filePath);
   const root = norm(found.root);
-
-  // Only guard files inside the learner's project.
-  if (target !== root && !target.startsWith(root + "/")) process.exit(0);
-
-  if (ALWAYS_ALLOWED_FRAGMENTS.some((f) => target.includes(f))) process.exit(0);
-
   const allowPaths = Array.isArray(found.profile.allowPaths) ? found.profile.allowPaths : [];
-  if (allowPaths.some((frag) => typeof frag === "string" && target.includes(frag.toLowerCase().replace(/\\/g, "/")))) {
-    process.exit(0);
-  }
-
   const extra = Array.isArray(found.profile.extraProtectedExtensions)
     ? found.profile.extraProtectedExtensions
     : [];
@@ -88,8 +93,17 @@ function main() {
     ...extra.map((e) => (String(e).startsWith(".") ? String(e) : "." + e).toLowerCase()),
   ]);
 
-  const ext = path.extname(target).toLowerCase();
-  if (!protectedExts.has(ext)) process.exit(0);
+  const filePath = filePaths.find((p) => {
+    const target = norm(p);
+    // Only guard files inside the learner's project.
+    if (target !== root && !target.startsWith(root + "/")) return false;
+    if (ALWAYS_ALLOWED_FRAGMENTS.some((f) => target.includes(f))) return false;
+    if (allowPaths.some((frag) => typeof frag === "string" && target.includes(frag.toLowerCase().replace(/\\/g, "/")))) {
+      return false;
+    }
+    return protectedExts.has(path.extname(target).toLowerCase());
+  });
+  if (!filePath) process.exit(0);
 
   process.stderr.write(
     "giga-sensei strict mode: editing source files is turned off, so the learner writes this code themselves.\n" +

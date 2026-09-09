@@ -73,8 +73,10 @@ and the last ~20 commits. Write `.learn/project.md` with `## Stack`, `## Structu
 
 ## 5. Goal and roadmap
 
-1. Offer 2 to 4 concrete goals of different scope, built from what you learned, plus Other
-   ("write the goal yourself"). Keep narrowing until you can state it in one sentence, then ask:
+1. If they already picked a project type in step 1, start from it: offer 2 to 4 concrete
+   versions of it with different scope (for a Rust CLI: a todo list, an expense tracker, a
+   file search tool). Otherwise offer 2 to 4 concrete goals of different scope, built from what
+   you learned. Always add Other ("write the goal yourself"). Keep narrowing until you can state it in one sentence, then ask:
    **Yes, that's it** / **Close, let me reword it** / Other.
 2. Ground the roadmap: if you can search the web, look for existing learning paths and the
    official docs for the goal. List the sources under `## References`.
