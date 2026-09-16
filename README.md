@@ -1,80 +1,58 @@
-# giga-sensei
+Learn something quick with AI, and still be able to play with the codebase one week later even without it.
 
-Learn something quick with AI, and still be able to play with the codebase one week later.
+Built for [Claude Code](https://claude.com/claude-code), with early Codex support (see [INSTALL.codex.md](INSTALL.codex.md)).
 
-Works with any coding agent, starting with [Claude Code](https://claude.com/claude-code). Code written by you or not: if it wasn't, the AI explains it until you can defend it. And when you do let the AI write, it first makes you explain the idea.
+**Visual explanations:** for non-obvious topics (data flows, hook lifecycles, how parts connect) it can build a short visual page, and it sometimes asks if you want one. See `brainrot`.
 
 ## Why
 
-Code you didn't write is code you don't understand. Struggling a bit is how concepts stick. The AI explains, roasts, quizzes and plans. You decide who types.
+Code you didn't write is code you don't understand. **Write it yourself whenever you can:** a mistake you made is one you remember. Use `cook` for the boring parts, not the parts you want to learn.
 
 ## Install
 
 ```
-/plugin marketplace add <your-github-user>/giga-sensei
+/plugin marketplace add gigasandwich/giga-sensei
 /plugin install giga-sensei@giga-sensei
-/giga-sensei:lock-in
+/giga-sensei
 /output-style        # pick giga-sensei:tutor
 ```
 
+Codex: see [INSTALL.codex.md](INSTALL.codex.md).
+
 ## The path
 
-Commands are prefixed with `/giga-sensei:`. Steps 1 to 5 repeat per chapter.
+Prefix: `/giga-sensei:`. Steps 1 to 5 repeat per chapter. See [EXAMPLES.md](EXAMPLES.md).
 
-| | Command | What it does |
+| | Command | |
 |---|---|---|
-| **1** | `lock-in` | Start here. Pick what you wanna learn, answer a few selects, get a roadmap you approve. |
-| **2** | `no-cap` | Learn it. The real what / why / how of a chapter or of code, yours or AI's. Also takes you through code you can't explain yet. |
-| **3** | `grind` | Practice. Small tasks for you in `TODO.md` (outcome, done-when, concept, hint). Never the solution. |
-| **4** | `roast` | Check. Critique your code without rewriting it. |
-| **5** | `quiz` | Lock it in. Tests what stuck, now or a week later. |
-| any | `cook` | Let the AI write it, after you prove you get the idea. |
-| any | `brainrot` | Quick visual summary, a short offline HTML page in `.learn/visuals/`. |
-| any | `yap` | `minimal` (shortest replies, say "more") or `normal`. |
+| **1** | `giga-sensei` | Start here. Sets you up the first time (goal, roadmap), then keeps going. |
+| **2** | `no-cap` | Real what / why / how, of a chapter or of code (yours or AI's). |
+| **3** | `grind` | Small tasks for you in `TODO.md`. Never the solution. |
+| **4** | `roast` | Critique without rewriting. |
+| **5** | `quiz` | Test what stuck, now or a week later. |
+| any | `cook` | AI writes it, after you explain the idea. |
+| any | `brainrot` | Quick visual summary. |
+| any | `yap` | `minimal` or `normal` replies. |
+| any | `let-him-cook` | `on` or `off`: whether the AI may write your code (strict mode). |
 
-See [example.md](example.md) for a full session.
+`brainrot` is worth using on complex topics: a data flow, a hook lifecycle or how parts connect is much faster to grasp as a diagram than as text. Skip it for obvious things, a visual of something you already get just gets annoying.
 
-## When to use AI
+## AI use
 
-`lock-in` asks who writes code by default. It is saved as `ai` in `.claude/giga-sensei.json`.
+One switch: `/giga-sensei:let-him-cook on|off` (sets `strict` in `.claude/giga-sensei.json`).
 
-| `ai` | Meaning |
-|---|---|
-| `off` | Hands-off. The AI hints, explains and reviews, and strict mode blocks source edits. |
-| `ask` | Default. The AI writes only through `cook`, after you explain the idea in your own words, write pseudocode, or predict an example. |
-| `free` | The AI may write, but names the idea first, checks you follow, and explains after. |
+- `off`: AI hints and reviews only. Strict mode on, a hook blocks source edits.
+- `on` (default): AI writes only via `cook`, after you explain the idea. "Just do it" works but gets logged.
 
-Rule of thumb: if the point of the task is the concept, you type it. Boilerplate, glue, config, or things you already own are fine for `cook`. Every AI-written chunk is logged in `.learn/ownership.md`, and `quiz` asks about the ones you didn't understand first. Say "just do it" at the gate and it writes anyway, but marks it.
+AI-written code is logged in `.learn/ownership.md`. `quiz` asks about it first.
 
 ## Strict mode
 
-Set `"strict": true` in `.claude/giga-sensei.json` (`lock-in` does this for `ai: off`). Needs Node.js (without it, nothing is blocked). A hook blocks edits to source files, but only through the edit tools, so it is not a sandbox: shell writes are not covered. Allowed: `.learn/`, `.claude/`, non-code files.
+`"strict": true` blocks edits to source files. Needs Node.js. Edit tools only, so not a sandbox. Options: `allowPaths`, `extraProtectedExtensions`.
 
-```json
-{
-  "language": "Rust",
-  "background": "Java, Python",
-  "level": "beginner",
-  "learn": "mix",
-  "yap": "normal",
-  "ai": "ask",
-  "strict": false,
-  "allowPaths": ["docs/"],
-  "extraProtectedExtensions": ["tf"]
-}
-```
+## Files
 
-## Where things live
-
-- `.learn/ROADMAP.md`: your roadmap and what each chapter taught.
-- `.learn/ownership.md`: what you own, and what AI wrote that you don't yet.
-- `.learn/project.md`: what the AI learned about your existing project.
-- `.learn/visuals/`: the `brainrot` pages.
-- A start-of-session line tells you where you are, e.g. `"Python", chapter 2/5, 2 chunks not owned yet`.
-
-## Built with itself
-
-This repo is maintained with this plugin. I vibecoded it first, to make it teach me, then I learned from it.
+`.learn/`: `ROADMAP.md`, `ownership.md`, `project.md`, `visuals/`.
 
 ## License
 

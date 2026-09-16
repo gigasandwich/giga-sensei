@@ -1,14 +1,28 @@
 {
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "giga-sensei",
-  "description": "Learn to code with an AI agent instead of letting it code for you.",
+  "description": "Learn to code with an AI agent instead of letting it code for you, and still get it a week later WITHOUT AI.",
   "owner": {
-    "name": "giga-sensei"
+    "name": "gigasandwich",
+    "url": "https://github.com/gigasandwich"
   },
   "plugins": [
     {
       "name": "giga-sensei",
+      "description": "Learn quickly with Claude Code or Codex, and still understand your code a week later WITHOUT AI: roadmap, explanations, visual explainers for non-obvious topics, tasks, roasts, quizzes, and an AI-use gate. Optional strict mode blocks source edits.",
+      "version": "0.6.7",
+      "author": {
+        "name": "gigasandwich"
+      },
       "source": "./",
-      "description": "Learn quickly with any coding agent: roadmap, explanations, tasks, roasts, quizzes, and an AI-use gate. Optional strict mode blocks source edits."
+      "category": "learning",
+      "homepage": "https://github.com/gigasandwich/learn-dont-vibe#readme",
+      "tags": [
+        "learning",
+        "tutor",
+        "education",
+        "anti-vibecoding"
+      ]
     }
   ]
 }
