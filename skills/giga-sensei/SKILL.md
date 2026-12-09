@@ -104,7 +104,12 @@ and the last ~20 commits. Write `.learn/project.md` with `## Stack`, `## Structu
    Foundations come first and may be interleaved before the project slice that needs them. Do
    not make a course of basics, and do not skip the ones that bite later. Each chapter also
    gets a `Play:` line, a tiny exercise the learner writes in `.learn/playground/`, away from
-   the project, themed on their `interests` when they gave some (otherwise neutral). The
+   the project. It must be one file run with one command the language or tool already allows
+   (`java X.java`, `python x.py`, `node x.js`, `cargo run`), with no new environment, build
+   tool or framework. If the language cannot do that, leave `Play:` out for that chapter.
+   Installing the toolchain is the first chapter's job, never hidden in a playground. A test
+   framework chapter comes only after the project has its build tool, until then a "test" is a
+   few `assert` or `if` checks in the same file. Theme on their `interests` when they gave some (otherwise neutral). The
    learner writes the project code themselves, applying what they practiced in the playground.
    You never write it (`cook` stays opt-in). A learner who finishes the roadmap has a working
    project and understands every line of it.
@@ -131,7 +136,7 @@ current: chapter 1
 
 - [ ] 1. Foundation, the language through a CLI (required): Play: a loot counter (input, values, loops)
 - [ ] 2. Foundation, objects are references (required): Play: two names, one backpack
-- [ ] 3. Foundation, unit tests (required): Play: a test for the loot counter
+- [ ] 3. Foundation, checking your code (required): Play: assert checks on the loot counter
 - [ ] 4. Project, first route (required): Adds: a server that answers /health (HTTP basics)
 - [ ] 5. Project, store things (required): Adds: save and list items
 

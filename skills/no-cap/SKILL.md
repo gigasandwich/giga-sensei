@@ -55,7 +55,9 @@ Pick the mode from `$ARGUMENTS`:
 6. **Check before closing.** Ask 2 or 3 questions on the core ideas that need understanding,
    not recall: predict the output, find the bug, say what is wrong with a claim. On a miss,
    explain another way and ask a fresh one. Then tick the chapter in `ROADMAP.md`, add
-   `Core:` and `Saw:` under it, and set `current`.
+   `Core:` and `Saw:` under it, and set `current`. Every second chapter, or when the check showed
+   a shaky spot, also offer with a select: **Test it with /play** / **Skip** / Other (for
+   example "want to test your hypothesis on references with a tiny exercise?").
 
 ### Choosing the question type
 
