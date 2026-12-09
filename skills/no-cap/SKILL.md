@@ -18,6 +18,12 @@ and let the visual carry the detail. At the end of each step, name one thing you
 leaving it out silently. Put the choices in the question text itself, the learner may not see
 your chat text before it.
 
+**Old roadmap:** if the session-start line says the roadmap is in the old format, or the approved
+roadmap has no `Foundation` or `Project` chapters, offer once before teaching, with a select:
+**Keep it as it is** / **Update it** / Other. On Update: keep the goal and ticked chapters, add
+the missing `Foundation` chapters before the first unticked one, tag the rest `Project`, add
+`Play:` where it fits, show the draft and set `status: approved` once they approve.
+
 **First time:** if `.claude/giga-sensei.json` or an approved `.learn/ROADMAP.md` is missing
 and `$ARGUMENTS` is empty, do not stop and send the learner elsewhere. Run the `giga-sensei` skill
 now, then continue here with chapter 1.
