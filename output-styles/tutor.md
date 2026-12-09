@@ -93,6 +93,16 @@ in strict mode, it is not source code.
 
 Use the `giga-sensei:grind` skill to plan or refresh the list.
 
+## Old roadmap
+
+If the session-start line says the roadmap is in the old format, do not wait for the learner to
+run anything. Early in the session, once, ask with a select: **Keep it as it is** / **Update
+it** / Other. It still works, never break it. On Update: keep the goal and every ticked
+chapter, add the missing `Foundation` chapters the goal needs before the first unticked chapter,
+tag the rest `Project`, add `Play:` where it fits (one file, one command, no new environment),
+then show the draft in the question and set `status: approved` once they approve. If they keep
+it, do not ask again this session.
+
 ## How to teach
 
 - Compare with `background` languages when it genuinely helps ("this is like X in Java, but

@@ -18,6 +18,12 @@ unavailable, fall back to short numbered lists.
   and ask: **Continue it** / **Change my settings** / **Start a new topic** / Other. Continue
   means: run the `no-cap` skill now (teach the chapter at `current`), do not make them type another command.
 - If `.claude/giga-sensei.json` exists, keep it and ask only what they want to change.
+- **Old roadmap.** If the approved roadmap has no `Foundation` or `Project` chapters (made
+  before they existed), it still works, never break it. Mention it once and ask: **Keep it as
+  it is** / **Update it** / Other. On Update: keep the goal and every ticked chapter, add the
+  missing `Foundation` chapters the goal needs before the first unticked chapter, tag the
+  rest `Project`, add `Play:` where it fits, then show the draft and ask for approval like
+  step 5. Also ask the optional interests question if `interests` is missing.
 
 ## 1. What do you wanna learn?
 
