@@ -10,7 +10,7 @@
     {
       "name": "giga-sensei",
       "description": "Learn quickly with Claude Code or Codex, and still understand your code a week later WITHOUT AI: roadmap, explanations, visual explainers for non-obvious topics, tasks, roasts, quizzes, and an AI-use gate. Optional strict mode blocks source edits.",
-      "version": "0.6.7",
+      "version": "0.6.8",
       "author": {
         "name": "gigasandwich"
       },
