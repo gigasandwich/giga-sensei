@@ -18,12 +18,10 @@ unavailable, fall back to short numbered lists.
   and ask: **Continue it** / **Change my settings** / **Start a new topic** / Other. Continue
   means: run the `no-cap` skill now (teach the chapter at `current`), do not make them type another command.
 - If `.claude/giga-sensei.json` exists, keep it and ask only what they want to change.
-- **Old roadmap.** If the approved roadmap has no `Foundation` or `Project` chapters (made
-  before they existed), it still works, never break it. Mention it once and ask: **Keep it as
-  it is** / **Update it** / Other. On Update: keep the goal and every ticked chapter, add the
-  missing `Foundation` chapters the goal needs before the first unticked chapter, tag the
-  rest `Project`, add `Play:` where it fits, then show the draft and ask for approval like
-  step 5. Also ask the optional interests question if `interests` is missing.
+- **Upgrade check.** If the config has no `interests` key or the approved roadmap has no
+  `Foundation` or `Project` chapter (made by an older version), and the config does not say
+  `"upgrade": "skipped"`, they still work, never break them. Do the Upgrade check from the
+  `no-cap` skill (one select, then config and roadmap in one go).
 
 ## 1. What do you wanna learn?
 
@@ -64,7 +62,7 @@ a 1-to-10 rating. Example for Python:
 |---|---|---|
 | Level | Which sounds most like you? | I have never written code; I know another language; I can write small scripts but get lost in bigger ones |
 | Know | Languages you already know? (multi-select) | Java, Python, JavaScript / TypeScript, C / C++ |
-| Learn | How do you like to learn? | Code first, then explain; Explanation first, then code; A mix |
+| Learn | How do you like to learn? | Result first (see it run, then explain); Code first, then explain; Explanation first, then code; A mix |
 | Interests | What are you into? Optional, I use it for analogies and playground examples (multi-select, none is fine) | Games, Music, Sports, Cooking / food (movies, anime, cars... via Other) |
 
 ## 3. How much to talk
@@ -109,13 +107,18 @@ and the last ~20 commits. Write `.learn/project.md` with `## Stack`, `## Structu
      runs after every chapter. Put the piece in the line (`Adds:`).
    Foundations come first and may be interleaved before the project slice that needs them. Do
    not make a course of basics, and do not skip the ones that bite later. Each chapter also
-   gets a `Play:` line, a tiny exercise the learner writes in `.learn/playground/`, away from
+   gets a `Play:` line (chapter 1's `Play:` is always a visible win in under 5 minutes: output on
+   screen, a page in the browser. Prefer exercises where they break something on purpose and see
+   what happens), a tiny exercise the learner writes in `.learn/playground/`, away from
    the project. It must be one file run with one command the language or tool already allows
    (`java X.java`, `python x.py`, `node x.js`, `cargo run`), with no new environment, build
    tool or framework. If the language cannot do that, leave `Play:` out for that chapter.
    Installing the toolchain is the first chapter's job, never hidden in a playground. A test
    framework chapter comes only after the project has its build tool, until then a "test" is a
-   few `assert` or `if` checks in the same file. Theme on their `interests` when they gave some (otherwise neutral). The
+   few `assert` or `if` checks in the same file. For a framework (Rails, Django, Spring...),
+   the exercise may be a throwaway route, controller or view inside the project's own app, since
+   its toolchain is not a new environment. Name it `scratch_*`, add it to `.git/info/exclude`
+   so it never gets committed, and delete it when the chapter closes. Theme on their `interests` when they gave some (otherwise neutral). The
    learner writes the project code themselves, applying what they practiced in the playground.
    You never write it (`cook` stays opt-in). A learner who finishes the roadmap has a working
    project and understands every line of it.
@@ -169,7 +172,7 @@ needed more practice...) line under a chapter when it closes. `/giga-sensei:quiz
 }
 ```
 
-`interests` is a list of free words (can be empty). `level` is `beginner`, `some` or `comfortable`. `learn` is `code-first`, `explain-first` or
+`interests` is a list of free words (can be empty). `level` is `beginner`, `some` or `comfortable`. `learn` is `result-first`, `code-first`, `explain-first` or
 `mix`. `strict` stays as it is if already set, otherwise `false`. Optional keys they can add by
 hand: `allowPaths` and `extraProtectedExtensions` (see strict mode in the README).
 

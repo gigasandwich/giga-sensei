@@ -15,7 +15,8 @@ Read `.claude/giga-sensei.json` (`language`, `level`, `interests`, `yap`) and
 ## Steps
 
 1. **Hypothesis first.** Give a tiny exercise (one file, one command the language already
-   allows, no new environment or framework). Theme it on `interests` if they gave some. Before
+   allows, no new environment or framework). Theme it on `interests` if they gave some. When it fits, make it a "break it on purpose"
+   exercise: they change or break something and see the result, which sticks better than a lecture. Before
    they run anything, ask them to predict the result in one sentence ("what will it print, and why?").
 2. **They write and run it** in `.learn/playground/<short-name>.<ext>`, away from the project. Do
    not touch their file. If they are stuck, give a hint, never the solution.

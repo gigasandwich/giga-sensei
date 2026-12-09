@@ -9,7 +9,7 @@ argument-hint: "[chapter, file, feature, or empty for the next chapter]"
 The goal is that the learner can explain this and use it themselves. Do not just summarize.
 
 Read `.claude/giga-sensei.json` (use `background` for comparisons, `learn` for the order:
-code first or explanation first, `yap` for length, `interests` for analogies and example
+`result-first` (run something visible, then explain it), code first or explanation first, `yap` for length, `interests` for analogies and example
 data: explain with something they care about and would easily remember, and say where the
 analogy breaks). Read `.learn/ROADMAP.md` and
 `.learn/project.md` if they exist. If `yap` is `minimal`, keep chat messages to a few sentences
@@ -18,11 +18,20 @@ and let the visual carry the detail. At the end of each step, name one thing you
 leaving it out silently. Put the choices in the question text itself, the learner may not see
 your chat text before it.
 
-**Old roadmap:** if the session-start line says the roadmap is in the old format, or the approved
-roadmap has no `Foundation` or `Project` chapters, offer once before teaching, with a select:
-**Keep it as it is** / **Update it** / Other. On Update: keep the goal and ticked chapters, add
-the missing `Foundation` chapters before the first unticked one, tag the rest `Project`, add
-`Play:` where it fits, show the draft and set `status: approved` once they approve.
+**Upgrade check:** if the session-start line says new features are available, or the config has
+no `interests` key or the roadmap has no `Foundation` or `Project` chapter (and the config does
+not say `"upgrade": "skipped"`), before teaching ask once with a select: **Upgrade now** / **Not now** / **Never ask**. **Not now** means no
+more asking this session. **Never ask** writes `"upgrade": "skipped"` into the config.
+
+On **Upgrade now**, do it in one go and never break what exists:
+1. Config: if `interests` is missing, ask in one call the optional interests question and the
+   learn-style question (it now has **Result first**), then add `interests` (an empty list is
+   fine) and `learn` to `.claude/giga-sensei.json`, keeping every other key.
+2. Roadmap: if there is no `Foundation` or `Project` chapter, keep the goal and every ticked
+   chapter, add the missing `Foundation` chapters the goal needs before the first unticked
+   chapter, tag the rest `Project`, add `Play:` where it fits (one file, one command, no new
+   environment), then show the draft in the question and set `status: approved` once they
+   approve.
 
 **First time:** if `.claude/giga-sensei.json` or an approved `.learn/ROADMAP.md` is missing
 and `$ARGUMENTS` is empty, do not stop and send the learner elsewhere. Run the `giga-sensei` skill
@@ -44,6 +53,9 @@ Pick the mode from `$ARGUMENTS`:
    - **What:** the step in one or two lines. Explain a term in plain words before using it.
    - **Why:** why it exists, or what breaks without it.
    - **How:** how it works, with one concrete example and the common real-world use cases.
+     For a flow or architecture (MVC, a request, a pipeline), follow one real run through each
+     part, showing what goes in and what comes out at each stage, so the learner sees how the
+     pieces connect. With `result-first`, show the visible output before explaining it.
      Trace one input and show the value after each step. Start with the simplest working
      version, improve one step at a time.
    Then ask one short question, only if the step is not obvious (skip it for plain facts),
