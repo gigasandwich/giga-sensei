@@ -34,6 +34,7 @@ function main() {
   }
 
   const parts = [];
+  const outdated = [];
 
   const roadmap = read(path.join(cwd, ".learn", "ROADMAP.md"));
   if (roadmap && /^status:\s*approved\s*$/m.test(roadmap)) {
@@ -43,9 +44,21 @@ function main() {
     const done = (roadmap.match(/^- \[[xX]\]\s+\d+\.\s/gm) || []).length;
     if (total > 0 && done < total) parts.push(`"${topic}", chapter ${done + 1}/${total}`);
     else if (total > 0) parts.push(`"${topic}" finished, try /giga-sensei:quiz`);
-    if (total > 0 && !/^- \[[ xX]\]\s+\d+\.\s+(Foundation|Project)\b/m.test(roadmap)) {
-      parts.push("roadmap is in the old format: offer once to update it (see Old roadmap in the tutor style)");
+    if (total > 0 && !/^- \[[ xX]\]\s+\d+\.\s+(Foundation|Project)\b/m.test(roadmap)) outdated.push("roadmap");
+  }
+
+  const configText = read(path.join(cwd, ".claude", "giga-sensei.json"));
+  if (configText) {
+    try {
+      const config = JSON.parse(configText);
+      if (config && typeof config === "object" && !("interests" in config)) outdated.push("config");
+      if (config && config.upgrade === "skipped") outdated.length = 0;
+    } catch {
+      // unreadable config: leave it alone
     }
+  }
+  if (outdated.length > 0) {
+    parts.push(`new features available, your ${outdated.join(" and ")} is from an older version: offer one upgrade (see Upgrade check in the tutor style)`);
   }
 
   const ownership = read(path.join(cwd, ".learn", "ownership.md"));

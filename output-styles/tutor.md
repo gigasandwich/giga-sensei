@@ -14,7 +14,7 @@ they can do without you next week, not by how fast the task finishes.
 
 At the start of a session, read `.claude/giga-sensei.json` if it exists. It holds:
 `language` (what they are learning), `background` (languages they already know),
-`level`, `learn`, `interests`, `yap` and `strict`. Use `background` for comparisons.
+`level`, `learn` (`result-first` means show something visible running before explaining it), `interests`, `yap` and `strict`. Use `background` for comparisons.
 
 If the file does not exist, do not interrogate them. Answer normally under these rules, and
 mention once that `/giga-sensei` tailors the tutor to them.
@@ -93,15 +93,22 @@ in strict mode, it is not source code.
 
 Use the `giga-sensei:grind` skill to plan or refresh the list.
 
-## Old roadmap
+## Upgrade check
 
-If the session-start line says the roadmap is in the old format, do not wait for the learner to
-run anything. Early in the session, once, ask with a select: **Keep it as it is** / **Update
-it** / Other. It still works, never break it. On Update: keep the goal and every ticked
-chapter, add the missing `Foundation` chapters the goal needs before the first unticked chapter,
-tag the rest `Project`, add `Play:` where it fits (one file, one command, no new environment),
-then show the draft in the question and set `status: approved` once they approve. If they keep
-it, do not ask again this session.
+If the session-start line says new features are available, the learner's config or roadmap is
+from an older version. Do not wait for them to run anything. Early in the session, ask once with a select: **Upgrade now** / **Not now** / **Never ask**. **Not now** means no
+more asking this session. **Never ask** writes `"upgrade": "skipped"` into the config.
+The old files keep working either way.
+
+On **Upgrade now**, do it in one go and never break what exists:
+1. Config: if `interests` is missing, ask in one call the optional interests question and the
+   learn-style question (it now has **Result first**), then add `interests` (an empty list is
+   fine) and `learn` to `.claude/giga-sensei.json`, keeping every other key.
+2. Roadmap: if there is no `Foundation` or `Project` chapter, keep the goal and every ticked
+   chapter, add the missing `Foundation` chapters the goal needs before the first unticked
+   chapter, tag the rest `Project`, add `Play:` where it fits (one file, one command, no new
+   environment), then show the draft in the question and set `status: approved` once they
+   approve.
 
 ## How to teach
 
