@@ -31,6 +31,7 @@ Prefix: `/giga-sensei:`. Steps 1 to 5 repeat per chapter. See [EXAMPLES.md](EXAM
 | **4** | `roast` | Critique without rewriting. |
 | **5** | `quiz` | Test what stuck, now or a week later. |
 | any | `cook` | AI writes it, after you explain the idea. |
+| any | `play` | Test an idea in a tiny playground exercise, to see if you really get it. |
 | any | `brainrot` | Quick visual summary. |
 | any | `yap` | `minimal` or `normal` replies. |
 | any | `let-him-cook` | `on` or `off`: whether the AI may write your code (strict mode). |
