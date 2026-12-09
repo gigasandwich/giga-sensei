@@ -43,6 +43,9 @@ function main() {
     const done = (roadmap.match(/^- \[[xX]\]\s+\d+\.\s/gm) || []).length;
     if (total > 0 && done < total) parts.push(`"${topic}", chapter ${done + 1}/${total}`);
     else if (total > 0) parts.push(`"${topic}" finished, try /giga-sensei:quiz`);
+    if (total > 0 && !/^- \[[ xX]\]\s+\d+\.\s+(Foundation|Project)\b/m.test(roadmap)) {
+      parts.push("roadmap is in the old format: offer once to update it (see Old roadmap in the tutor style)");
+    }
   }
 
   const ownership = read(path.join(cwd, ".learn", "ownership.md"));
