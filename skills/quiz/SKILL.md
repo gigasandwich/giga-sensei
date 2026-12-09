@@ -9,7 +9,7 @@ argument-hint: "[topic or chapter, or empty to pick for me]"
 The goal is that the learner can still play with this codebase a week from now. Recall is the
 only way to find out what they forgot, so test it.
 
-Read `.claude/giga-sensei.json` (`yap`, `background`), `.learn/ROADMAP.md` (the `Core:` and
+Read `.claude/giga-sensei.json` (`yap`, `background`, `interests`), `.learn/ROADMAP.md` (the `Core:` and
 `Saw:` lines), `.learn/ownership.md` and `TODO.md` (finished tasks). If there is nothing to draw
 from, say so in one line and suggest `/giga-sensei`.
 

@@ -9,7 +9,9 @@ argument-hint: "[chapter, file, feature, or empty for the next chapter]"
 The goal is that the learner can explain this and use it themselves. Do not just summarize.
 
 Read `.claude/giga-sensei.json` (use `background` for comparisons, `learn` for the order:
-code first or explanation first, `yap` for length). Read `.learn/ROADMAP.md` and
+code first or explanation first, `yap` for length, `interests` for analogies and example
+data: explain with something they care about and would easily remember, and say where the
+analogy breaks). Read `.learn/ROADMAP.md` and
 `.learn/project.md` if they exist. If `yap` is `minimal`, keep chat messages to a few sentences
 and let the visual carry the detail. At the end of each step, name one thing you left out
 (topic X) and ask with a select, **Dive deeper into X** / **Next step** / Other, instead of
@@ -47,7 +49,9 @@ Pick the mode from `$ARGUMENTS`:
    once per chapter, never for obvious steps. On yes, run `/giga-sensei:brainrot`.
 4. **One recap at the end**, after the last step: the 1 to 3 things worth remembering and
    the full trace. This is the only long message.
-5. Hand over: the chapter's tasks come from `/giga-sensei:grind`.
+5. Hand over: the chapter's tasks come from `/giga-sensei:grind`. For a `Project` chapter,
+   the `Adds:` piece becomes a task the learner writes themselves in the project, after the
+   `Play:` exercise. Review it with `/giga-sensei:roast`. Never write it for them.
 6. **Check before closing.** Ask 2 or 3 questions on the core ideas that need understanding,
    not recall: predict the output, find the bug, say what is wrong with a claim. On a miss,
    explain another way and ask a fresh one. Then tick the chapter in `ROADMAP.md`, add
