@@ -40,9 +40,18 @@ idea. Keep the answer as the seed of the goal: step 5 narrows it into one senten
 example "a CLI app in Rust") and must not ask the same thing again. If they chose "Not sure
 yet", step 5 offers goals instead.
 
+Be suspicious of the answer. The point is to master something through a project they want to
+build or a codebase they already have, so it should relate to that. Compare it with the
+folder (languages and files in it), the folder name and what they said earlier in the
+session. If it does not fit (they pick Python in a Java repo, or a topic that has nothing to
+do with what they were just working on), do not accept it silently and do not guess what they
+meant. Ask one confirming select, naming both sides: **Learn <their answer> anyway** /
+**Learn <what the folder suggests> instead** / Other. If the folder is empty and nothing
+suggests anything, there is nothing to compare, accept the answer.
+
 ## 2. Who they are
 
-One call, three questions. Write the level options as concrete statements about the topic, never
+One call, four questions. Write the level options as concrete statements about the topic, never
 a 1-to-10 rating. Example for Python:
 
 | Header | Question | Options |
@@ -50,6 +59,7 @@ a 1-to-10 rating. Example for Python:
 | Level | Which sounds most like you? | I have never written code; I know another language; I can write small scripts but get lost in bigger ones |
 | Know | Languages you already know? (multi-select) | Java, Python, JavaScript / TypeScript, C / C++ |
 | Learn | How do you like to learn? | Code first, then explain; Explanation first, then code; A mix |
+| Interests | What are you into? Optional, I use it for analogies and playground examples (multi-select, none is fine) | Games, Music, Sports, Cooking / food (movies, anime, cars... via Other) |
 
 ## 3. How much to talk
 
@@ -83,9 +93,25 @@ and the last ~20 commits. Write `.learn/project.md` with `## Stack`, `## Structu
 3. Plan backward from the goal: what must they know to reach it, then to learn that, until it
    hits something they already know. 4 to 8 chapters, each one line: number, title,
    `(required)` or `(optional)`, and what they can do at the end. Last chapter reaches the goal.
-   For a project goal, end with a `Build:` chapter.
+   For a project goal the roadmap has two kinds of chapters, tagged in the line:
+   - `Foundation`: basics the learner needs for this language or kind of app, even if the
+     project never uses them directly (for example, in Java, that objects are references and
+     changing one changes it everywhere; the language itself, learned first through a small
+     CLI; unit tests, so nothing breaks as the project grows). Derive them from the goal and
+     the official docs, easiest first, and only what this goal needs.
+   - `Project`: a small slice of the project, one new idea each, in an order where the project
+     runs after every chapter. Put the piece in the line (`Adds:`).
+   Foundations come first and may be interleaved before the project slice that needs them. Do
+   not make a course of basics, and do not skip the ones that bite later. Each chapter also
+   gets a `Play:` line, a tiny exercise the learner writes in `.learn/playground/`, away from
+   the project, themed on their `interests` when they gave some (otherwise neutral). The
+   learner writes the project code themselves, applying what they practiced in the playground.
+   You never write it (`cook` stays opt-in). A learner who finishes the roadmap has a working
+   project and understands every line of it.
 4. Save the draft to `.learn/ROADMAP.md` with `status: draft` first, so the learner can open it.
-   Then ask: **Approve** / **Remove a chapter** / **Add something** / Other. The learner often
+   Warn first, in one line, both in chat and at the top of the question text: some foundations
+   are needed to build this project, so the first chapters practice them before the project
+   itself. Then ask: **Approve** / **Remove a chapter** / **Add something** / Other. The learner often
    sees only the question dialog, not your chat text before it. So the question text itself must
    list the chapters, and every option (Approve, Remove, Add) must carry the full list in its
    `preview`, because the preview only shows on the focused option. Never
@@ -97,15 +123,17 @@ Write `.learn/ROADMAP.md`:
 ```markdown
 ---
 status: approved
-topic: Python
-goal: build an expense-tracking CLI that saves to a file
+topic: Java
+goal: build a small web server that stores items
 ---
 
 current: chapter 1
 
-- [ ] 1. Values and types (required): read input, do arithmetic, print
-- [ ] 2. Control flow (required): decide and repeat
-- [ ] 3. Build: the CLI (required): put it together
+- [ ] 1. Foundation, the language through a CLI (required): Play: a loot counter (input, values, loops)
+- [ ] 2. Foundation, objects are references (required): Play: two names, one backpack
+- [ ] 3. Foundation, unit tests (required): Play: a test for the loot counter
+- [ ] 4. Project, first route (required): Adds: a server that answers /health (HTTP basics)
+- [ ] 5. Project, store things (required): Adds: save and list items
 
 ## References
 - <source>
@@ -124,12 +152,13 @@ needed more practice...) line under a chapter when it closes. `/giga-sensei:quiz
   "background": "...",
   "level": "beginner",
   "learn": "mix",
+  "interests": ["games", "music"],
   "yap": "normal",
   "strict": false
 }
 ```
 
-`level` is `beginner`, `some` or `comfortable`. `learn` is `code-first`, `explain-first` or
+`interests` is a list of free words (can be empty). `level` is `beginner`, `some` or `comfortable`. `learn` is `code-first`, `explain-first` or
 `mix`. `strict` stays as it is if already set, otherwise `false`. Optional keys they can add by
 hand: `allowPaths` and `extraProtectedExtensions` (see strict mode in the README).
 

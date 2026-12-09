@@ -8,7 +8,7 @@ argument-hint: "[goal, or leave empty to refresh from the project]"
 
 You write the tasks. The learner does them. You never do a task for them.
 
-Read `.claude/giga-sensei.json` if present (`language`, `background`, `level`, `yap`, `strict`).
+Read `.claude/giga-sensei.json` if present (`language`, `background`, `level`, `interests`, `yap`, `strict`). Theme task data on `interests` when it fits.
 Respect `strict` (if `true`, every `who` is `me`) and `yap`: at `minimal`, keep every task to its essentials.
 
 ## Steps

@@ -1,0 +1,1 @@
+Next, when teaching. Either use analogies, or coding examples of things the user might easily remember (related to their interests)
