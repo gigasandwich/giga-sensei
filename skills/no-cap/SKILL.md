@@ -49,6 +49,23 @@ Pick the mode from `$ARGUMENTS`:
 
 ## Teach a chapter
 
+0. **Skip offer, before teaching.** Look at the chapter against `background`, `level`, the
+   project scan and what they showed in earlier chapters. If they likely know all of it (a
+   Foundation chapter on something their background covers, or they said so), say it in one line
+   and ask with a select: **Skip this chapter** / **Teach it anyway** / Other. If they do not
+   likely know it, do not ask: they can always say "I know this" and you offer the same select.
+   Never offer on chapter 1, which is the visible win, or on a `Project` chapter's `Adds:` piece.
+   On **Skip**, prove it, do not take it on faith:
+   - Ask 2 or 3 questions on the chapter's core ideas (predict the output, find the bug, what
+     is wrong with this claim), at least one in plain text. These come from the chapter's
+     `Play:` and what it would teach, not recall of definitions.
+   - All right: confirm the skip was justified, since the chapter would not have taught them
+     anything new. Tick it in `ROADMAP.md` with `Saw: already knew it, skipped after check`, set
+     `current` to the next chapter and go straight on.
+   - Some wrong: name the gaps and offer with a select **Teach only the gaps** / **Teach the
+     whole chapter** / **Skip anyway**. Teach only the gaps as normal steps, then do the check
+     of step 6.
+   Then continue with the next chapter's step 0 the same way.
 1. Say the chapter's number, title and goal, and why it is needed for the roadmap goal. Split
    the chapter into 3 to 5 steps and list them in one line. Stop there and ask to start.
 2. **One step per message.** Start every step message with its title and position, for example
