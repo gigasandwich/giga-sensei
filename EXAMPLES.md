@@ -45,7 +45,7 @@ You pick **A programming language**. With so many languages, there is no select 
     Other: write the goal yourself
 ```
 
-Then the roadmap, saved to `.learn/ROADMAP.md`:
+Then the roadmap, saved to `.giga-sensei/ROADMAP.md`:
 
 ```
 ? Roadmap: approve it, or change it?
@@ -90,7 +90,7 @@ The place it differs from Java: a missing key raises `KeyError` instead of retur
 
 Quick one before we move on: what do you expect `totals["rent"]` to do?
 
-*(A visual with the same list/dict picture is saved with `/brainrot` in `.learn/visuals/`.)*
+*(A visual with the same list/dict picture is saved with `/brainrot` in `.giga-sensei/visuals/`.)*
 
 ---
 

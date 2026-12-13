@@ -10,7 +10,7 @@ The learner wants the AI to write something. That is fine for boilerplate, glue,
 things they already own. It is not fine to write code they cannot explain, so first they pass
 the understanding gate.
 
-Read `.claude/giga-sensei.json`.
+Read `.giga-sensei/config.json`.
 
 - `strict: true`: do not write, the hook blocks source edits. Say it in one line, and that they
   can switch with `/giga-sensei:let-him-cook on`. Offer a hint instead. Do not look for a
@@ -23,7 +23,7 @@ Task: `$ARGUMENTS`, or the task they just mentioned.
 
 In one or two lines: the algorithm or idea behind the task, and what it needs to do. No code.
 If the task is plain boilerplate (config, scaffolding, glue) with no real idea in it, say so and
-skip to step 3. Check `.learn/ownership.md`: if they already own this idea, skip the gate too.
+skip to step 3. Check `.giga-sensei/ownership.md`: if they already own this idea, skip the gate too.
 
 ## 2. The gate
 
@@ -53,7 +53,7 @@ on an edge case. A select is fine. Explain briefly if they miss.
 
 ## 5. Log it
 
-Add one line per chunk to `.learn/ownership.md`:
+Add one line per chunk to `.giga-sensei/ownership.md`:
 
 `path:symbol: ai-written, understood: yes | partly | no`, and one sentence on what is unclear.
 

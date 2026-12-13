@@ -15,7 +15,7 @@ Review `$ARGUMENTS` if given. Otherwise review the current uncommitted changes
 (`git diff` plus new files). Read the code before commenting. Run the build, linter and tests
 if the project has them, and use their output as evidence.
 
-Read `.claude/giga-sensei.json` if present and use `language`, `background` and `level`
+Read `.giga-sensei/config.json` if present and use `language`, `background` and `level`
 to pitch the review and to compare with languages they know. If `yap` is `minimal`, report
 only the top 3 findings, one line each, and say that others may exist.
 

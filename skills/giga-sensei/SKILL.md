@@ -15,10 +15,10 @@ unavailable, fall back to short numbered lists.
 
 ## 0. Existing state
 
-- If `.learn/ROADMAP.md` has `status: approved`, show a one-line summary (topic, chapter k/N)
+- If `.giga-sensei/ROADMAP.md` has `status: approved`, show a one-line summary (topic, chapter k/N)
   and ask: **Continue it** / **Change my settings** / **Start a new topic** / Other. Continue
   means: run the `no-cap` skill now (teach the chapter at `current`), do not make them type another command.
-- If `.claude/giga-sensei.json` exists, keep it and ask only what they want to change.
+- If `.giga-sensei/config.json` exists, keep it and ask only what they want to change.
 - **Upgrade check.** If the config has no `interests` key or the approved roadmap has no
   `Foundation` or `Project` chapter (made by an older version), and the config does not say
   `"upgrade": "skipped"`, they still work, never break them. Do the Upgrade check from the
@@ -38,7 +38,7 @@ levels deep, entry points, tests, and the last ~20 commits. Then work out two th
   just cloned, means they do not know it: lean toward understanding it first. An empty folder
   means there is nothing to compare, so the opening question is about a language or project.
 
-If it is an existing project, write `.learn/project.md` with `## Stack`, `## Structure`,
+If it is an existing project, write `.giga-sensei/project.md` with `## Stack`, `## Structure`,
 `## Works` (what runs today, so teaching never breaks it) and `## Open` (in progress or
 missing). Fix it later if they say it is off. Never guess an answer from other files: the scan
 only decides defaults and options, the learner still chooses.
@@ -111,7 +111,7 @@ Do not ask about AI use. `strict` starts as `false` (the AI writes only through
    not make a course of basics, and do not skip the ones that bite later. Each chapter also
    gets a `Play:` line (chapter 1's `Play:` is always a visible win in under 5 minutes: output on
    screen, a page in the browser. Prefer exercises where they break something on purpose and see
-   what happens), a tiny exercise the learner writes in `.learn/playground/`, away from
+   what happens), a tiny exercise the learner writes in `.giga-sensei/playground/`, away from
    the project. It must be one file run with one command the language or tool already allows
    (`java X.java`, `python x.py`, `node x.js`, `cargo run`), with no new environment, build
    tool or framework. If the language cannot do that, leave `Play:` out for that chapter.
@@ -124,7 +124,7 @@ Do not ask about AI use. `strict` starts as `false` (the AI writes only through
    learner writes the project code themselves, applying what they practiced in the playground.
    You never write it (`cook` stays opt-in). A learner who finishes the roadmap has a working
    project and understands every line of it.
-4. Save the draft to `.learn/ROADMAP.md` with `status: draft` first, so the learner can open it.
+4. Save the draft to `.giga-sensei/ROADMAP.md` with `status: draft` first, so the learner can open it.
    Warn first, in one line, both in chat and at the top of the question text: some foundations
    are needed to build this project, so the first chapters practice them before the project
    itself. Then ask: **Approve** / **Remove a chapter** / **Add something** / Other. The learner often
@@ -134,7 +134,7 @@ Do not ask about AI use. `strict` starts as `false` (the AI writes only through
    rely on a message sent before the question. If they pick Remove or Add, ask a follow-up
    question that names the chapters. Revise until approved, then set `status: approved`.
 
-Write `.learn/ROADMAP.md`:
+Write `.giga-sensei/ROADMAP.md`:
 
 ```markdown
 ---
@@ -160,7 +160,7 @@ needed more practice...) line under a chapter when it closes. `/giga-sensei:quiz
 
 ## 5. Write the profile
 
-`.claude/giga-sensei.json`, keeping any other keys already there:
+`.giga-sensei/config.json`, keeping any other keys already there:
 
 ```json
 {
@@ -178,7 +178,7 @@ needed more practice...) line under a chapter when it closes. `/giga-sensei:quiz
 `mix`. `strict` stays as it is if already set, otherwise `false`. Optional keys they can add by
 hand: `allowPaths` and `extraProtectedExtensions` (see strict mode in the README).
 
-Make sure `.learn/` is in `.gitignore` (create it if needed, no duplicate line).
+Make sure `.giga-sensei/` is in `.gitignore` (create it if needed, no duplicate line).
 
 ## 6. Finish in at most 3 lines, then start
 

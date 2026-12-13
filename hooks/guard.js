@@ -2,7 +2,7 @@
 // giga-sensei strict mode.
 //
 // Runs before every Write/Edit/MultiEdit/NotebookEdit (or Codex apply_patch) call. If the learner turned strict mode
-// on (.claude/giga-sensei.json -> "strict": true), edits to source-code files are blocked
+// on (.giga-sensei/config.json -> "strict": true), edits to source-code files are blocked
 // so only the learner can change them. Everything else is allowed.
 //
 // Exit codes: 0 = allow, 2 = block (stderr is shown to Claude as the reason).
@@ -21,7 +21,7 @@ const CODE_EXTENSIONS = new Set([
 ]);
 
 // Always editable, whatever the config says: the tutor's own working files and config.
-const ALWAYS_ALLOWED_FRAGMENTS = ["/.learn/", "/.claude/"];
+const ALWAYS_ALLOWED_FRAGMENTS = ["/.giga-sensei/", "/.learn/", "/.claude/"];
 
 function readStdin() {
   try {
@@ -38,8 +38,10 @@ function norm(p) {
 function loadProfile(startDir) {
   let dir = path.resolve(startDir);
   for (;;) {
-    const candidate = path.join(dir, ".claude", "giga-sensei.json");
-    if (fs.existsSync(candidate)) {
+    // New location first, then the pre-rename one so old setups keep working.
+    const candidate = [path.join(dir, ".giga-sensei", "config.json"), path.join(dir, ".claude", "giga-sensei.json")]
+      .find((c) => fs.existsSync(c));
+    if (candidate) {
       try {
         return { profile: JSON.parse(fs.readFileSync(candidate, "utf8")), root: dir };
       } catch {
@@ -110,8 +112,8 @@ function main() {
       `Blocked: ${filePath}\n` +
       "Do NOT try another way to write it (shell redirects, other tools). Instead describe the change: " +
       "what it should do, where it goes, and the concept behind it, and let the learner type it. " +
-      "You may still read files, run builds and tests, and write notes under .learn/.\n" +
-      "The learner can turn this off by setting \"strict\": false in .claude/giga-sensei.json.\n"
+      "You may still read files, run builds and tests, and write notes under .giga-sensei/.\n" +
+      "The learner can turn this off by setting \"strict\": false in .giga-sensei/config.json.\n"
   );
   process.exit(2);
 }

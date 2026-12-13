@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 `$ARGUMENTS` is `minimal` or `normal`.
 
-- With a valid argument: set `"yap"` to it in `.claude/giga-sensei.json` (create the file
+- With a valid argument: set `"yap"` to it in `.giga-sensei/config.json` (create the file
   with just that key if it does not exist, keep other keys), and confirm in one line.
 - With no argument: use the `AskUserQuestion` tool (load it with ToolSearch if needed) with
   one question and two options, Minimal (Recommended) first, then Normal ("it yaps a lot"),

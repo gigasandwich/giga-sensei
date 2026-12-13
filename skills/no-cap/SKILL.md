@@ -8,11 +8,11 @@ argument-hint: "[chapter, file, feature, or empty for the next chapter]"
 
 The goal is that the learner can explain this and use it themselves. Do not just summarize.
 
-Read `.claude/giga-sensei.json` (use `background` for comparisons, `learn` for the order:
+Read `.giga-sensei/config.json` (use `background` for comparisons, `learn` for the order:
 `result-first` (run something visible, then explain it), code first or explanation first, `yap` for length, `interests` for analogies and example
 data: explain with something they care about and would easily remember, and say where the
-analogy breaks). Read `.learn/ROADMAP.md` and
-`.learn/project.md` if they exist. If `yap` is `minimal`, keep chat messages to a few sentences
+analogy breaks). Read `.giga-sensei/ROADMAP.md` and
+`.giga-sensei/project.md` if they exist. If `yap` is `minimal`, keep chat messages to a few sentences
 and let the visual carry the detail. At the end of each step, name one thing you left out
 (topic X) and ask with a select, **Dive deeper into X** / **Next step** / Other, instead of
 leaving it out silently. Put the choices in the question text itself, the learner may not see
@@ -24,16 +24,20 @@ not say `"upgrade": "skipped"`), before teaching ask once with a select: **Upgra
 more asking this session. **Never ask** writes `"upgrade": "skipped"` into the config.
 
 On **Upgrade now**, do it in one go and never break what exists:
+0. Files: if `.learn/` or `.claude/giga-sensei.json` exists (the old locations), move them to
+   `.giga-sensei/` (`.learn/*` keeps its names, the config becomes `.giga-sensei/config.json`),
+   fix `.gitignore` to list `.giga-sensei/` instead of `.learn/`, then delete the empty old
+   folder. Never overwrite a file that already exists in the new place.
 1. Config: if `interests` is missing, ask in one call the optional interests question and the
    learn-style question (it now has **Result first**), then add `interests` (an empty list is
-   fine) and `learn` to `.claude/giga-sensei.json`, keeping every other key.
+   fine) and `learn` to `.giga-sensei/config.json`, keeping every other key.
 2. Roadmap: if there is no `Foundation` or `Project` chapter, keep the goal and every ticked
    chapter, add the missing `Foundation` chapters the goal needs before the first unticked
    chapter, tag the rest `Project`, add `Play:` where it fits (one file, one command, no new
    environment), then show the draft in the question and set `status: approved` once they
    approve.
 
-**First time:** if `.claude/giga-sensei.json` or an approved `.learn/ROADMAP.md` is missing
+**First time:** if `.giga-sensei/config.json` or an approved `.giga-sensei/ROADMAP.md` is missing
 and `$ARGUMENTS` is empty, do not stop and send the learner elsewhere. Run the `giga-sensei` skill
 now, then continue here with chapter 1.
 
@@ -111,12 +115,12 @@ the code.
 5. **Smell check** together (the flags above). Ask what they would remove and why.
 6. **They rewrite it** in their own words. Review it with `/giga-sensei:roast`. Never paste
    the clean version.
-7. **Record it** in `.learn/ownership.md`, one line per chunk:
+7. **Record it** in `.giga-sensei/ownership.md`, one line per chunk:
    `path:symbol: owned | partly | not yet` and one sentence on what is unclear.
 
 ## Rules
 
-- Do not modify the learner's source files. Notes go under `.learn/`.
+- Do not modify the learner's source files. Notes go under `.giga-sensei/`.
 - If code is simply wrong, say so and why, and let them fix it.
 - If they are tired or stuck, read together without testing, then come back.
 - Keep chat replies short. Ask before moving to the next area.

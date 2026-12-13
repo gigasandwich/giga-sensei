@@ -8,12 +8,12 @@ argument-hint: "[goal, or leave empty to refresh from the project]"
 
 You write the tasks. The learner does them. You never do a task for them.
 
-Read `.claude/giga-sensei.json` if present (`language`, `background`, `level`, `interests`, `yap`, `strict`). Theme task data on `interests` when it fits.
+Read `.giga-sensei/config.json` if present (`language`, `background`, `level`, `interests`, `yap`, `strict`). Theme task data on `interests` when it fits.
 Respect `strict` (if `true`, every `who` is `me`) and `yap`: at `minimal`, keep every task to its essentials.
 
 ## Steps
 
-1. Understand the goal: `$ARGUMENTS`, or the current chapter in `.learn/ROADMAP.md`, or infer
+1. Understand the goal: `$ARGUMENTS`, or the current chapter in `.giga-sensei/ROADMAP.md`, or infer
    it from the README, `CLAUDE.md` and code.
 2. Read `TODO.md` if it exists. Keep the learner's own entries untouched. Put yours under
    `## Tutor tasks`.

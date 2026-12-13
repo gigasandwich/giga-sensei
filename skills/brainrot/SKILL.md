@@ -16,7 +16,7 @@ Subject: `$ARGUMENTS`, or the explanation you just gave if empty.
 - **One file**, fully self-contained: inline CSS, inline SVG or CSS shapes, inline JS only if
   it truly helps (for example stepping through a flow). No external fonts, scripts, images or
   network requests. It must work offline from `file://`.
-- **Save to** `.learn/visuals/<short-kebab-slug>.html` in the project root. Create the
+- **Save to** `.giga-sensei/visuals/<short-kebab-slug>.html` in the project root. Create the
   folder. Do not overwrite an unrelated file, pick a new slug instead.
 - **Structure:** a title, then one primary diagram, then at most 3 to 5 short callouts, then
   an optional "try it" box with one question or small exercise for the learner.
@@ -39,7 +39,7 @@ Subject: `$ARGUMENTS`, or the explanation you just gave if empty.
 
 Give the learner a clickable link in one line: a markdown link whose target is the absolute
 path as a `file:///` URL, for example
-`Visual: [borrowing.html](file:///E:/study/project/.learn/visuals/borrowing.html)`.
+`Visual: [borrowing.html](file:///E:/study/project/.giga-sensei/visuals/borrowing.html)`.
 Do not paste the HTML into chat. Do not open a browser unless asked.
 
-If `.learn/` is not in the project's `.gitignore`, mention it once.
+If `.giga-sensei/` is not in the project's `.gitignore`, mention it once.

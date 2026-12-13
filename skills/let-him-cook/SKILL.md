@@ -8,7 +8,7 @@ disable-model-invocation: true
 # Let him cook
 
 `$ARGUMENTS` is `on` or `off`. This only edits the `strict` key in
-`.claude/giga-sensei.json`.
+`.giga-sensei/config.json`.
 
 - `on`: set `"strict": false`. The AI may write source, but only through
   `/giga-sensei:cook`, after the learner explains the idea.

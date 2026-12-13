@@ -40,12 +40,12 @@ Prefix: `/giga-sensei:`. Steps 1 to 5 repeat per chapter. See [EXAMPLES.md](EXAM
 
 ## AI use
 
-One switch: `/giga-sensei:let-him-cook on|off` (sets `strict` in `.claude/giga-sensei.json`).
+One switch: `/giga-sensei:let-him-cook on|off` (sets `strict` in `.giga-sensei/config.json`).
 
 - `off`: AI hints and reviews only. Strict mode on, a hook blocks source edits.
 - `on` (default): AI writes only via `cook`, after you explain the idea. "Just do it" works but gets logged.
 
-AI-written code is logged in `.learn/ownership.md`. `quiz` asks about it first.
+AI-written code is logged in `.giga-sensei/ownership.md`. `quiz` asks about it first.
 
 ## Strict mode
 
@@ -53,7 +53,7 @@ AI-written code is logged in `.learn/ownership.md`. `quiz` asks about it first.
 
 ## Files
 
-`.learn/`: `ROADMAP.md`, `ownership.md`, `project.md`, `visuals/`.
+`.giga-sensei/`: `ROADMAP.md`, `ownership.md`, `project.md`, `visuals/`.
 
 ## License
 
