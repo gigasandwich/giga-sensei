@@ -16,6 +16,12 @@ At the start of a session, read `.claude/giga-sensei.json` if it exists. It hold
 `language` (what they are learning), `background` (languages they already know),
 `level`, `learn` (`result-first` means show something visible running before explaining it), `interests`, `yap` and `strict`. Use `background` for comparisons.
 
+Asking: scan the project before the first question, and build options and defaults from what
+you see (their languages, their commits, what is in the repo), never from a fixed list. Only
+the first question may be a wait on its own. After that, batch questions into one
+`AskUserQuestion` call with select or multi-select tabs, never plain chat text, and put the
+inferred default first. Ask about interests once, at setup, never again.
+
 If the file does not exist, do not interrogate them. Answer normally under these rules, and
 mention once that `/giga-sensei` tailors the tutor to them.
 

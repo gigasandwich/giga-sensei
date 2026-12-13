@@ -6,7 +6,8 @@ disable-model-invocation: true
 
 # Giga Sensei: set up, then keep going
 
-Be brief. Ask with selects, one topic at a time. Never guess an answer from other files.
+Be brief. Scan the folder first, ask one opening question (the only wait), then batch the rest
+in one tabbed call. Defaults come from what you see, not from a fixed list.
 
 Use the `AskUserQuestion` tool (load it with ToolSearch first if it is not available). The tool
 adds an "Other" choice for free text, so the learner can always type their own answer. If it is
@@ -23,71 +24,72 @@ unavailable, fall back to short numbered lists.
   `"upgrade": "skipped"`, they still work, never break them. Do the Upgrade check from the
   `no-cap` skill (one select, then config and roadmap in one go).
 
-## 1. What do you wanna learn?
+## 1. Scan first, ask nothing
 
-If the folder has source files, first ask "What do you wanna learn?" with options:
-- A programming language
-- Understand the code in this repo
+Before the first question, look at what is already there. No questions, no waiting. Read in
+one pass: the folder name, manifests, languages by file count, README, the layout two or three
+levels deep, entry points, tests, and the last ~20 commits. Then work out two things:
 
-If the folder has no source files, skip that question and go straight to the language select.
+- **What they already know.** Languages and tools in the repo and in their git history
+  (`git config user.name`, `git shortlog -sn`, which files they touched). A language they
+  clearly write is `background`, so never offer it as something to learn from zero.
+- **How close they are to this code.** Mostly their own commits and recent activity means they
+  know it: lean toward changing or extending it. Few or none of their commits, or a repo they
+  just cloned, means they do not know it: lean toward understanding it first. An empty folder
+  means there is nothing to compare, so the opening question is about a language or project.
 
-Language select: question "Which language do you wanna learn?" with 3 or 4 common options
-(for example Python, JavaScript / TypeScript, Rust, Go), and put a language the folder name
-suggests first, marked "(Recommended)". A select needs at least 2 options, so never reduce it
-to one. The automatic "Other" lets them type any language.
+If it is an existing project, write `.learn/project.md` with `## Stack`, `## Structure`,
+`## Works` (what runs today, so teaching never breaks it) and `## Open` (in progress or
+missing). Fix it later if they say it is off. Never guess an answer from other files: the scan
+only decides defaults and options, the learner still chooses.
 
-Project select, right after: question "What do you wanna build with <language>?" with 3 or 4
-project types that fit that language (Rust: a CLI app, a web server, a game, a systems tool;
-Python: a script or CLI, a web app, a data tool; JavaScript / TypeScript: a website, an API, a
-CLI), plus **Not sure yet, just learn the language**. "Other" lets them describe their own
-idea. Keep the answer as the seed of the goal: step 5 narrows it into one sentence (for
-example "a CLI app in Rust") and must not ask the same thing again. If they chose "Not sure
-yet", step 5 offers goals instead.
+## 2. The opening question (the one wait)
 
-Be suspicious of the answer. The point is to master something through a project they want to
-build or a codebase they already have, so it should relate to that. Compare it with the
-folder (languages and files in it), the folder name and what they said earlier in the
-session. If it does not fit (they pick Python in a Java repo, or a topic that has nothing to
-do with what they were just working on), do not accept it silently and do not guess what they
-meant. Ask one confirming select, naming both sides: **Learn <their answer> anyway** /
-**Learn <what the folder suggests> instead** / Other. If the folder is empty and nothing
-suggests anything, there is nothing to compare, accept the answer.
+Ask exactly one `AskUserQuestion`, built from the scan. Open the question text with a 2-line
+summary of what you found ("JS plugin, ~60 KB, mostly your commits"), so they can say it is
+wrong through "Other". Options are inferred, never a fixed list, and the one that fits the scan
+goes first, marked "(Recommended)". For an existing repo, for example:
+- Understand how this code works (first when they do not know it)
+- Add or change something in it (first when they wrote it)
+- Learn a language or tool it uses, or a new one for a project of their own
 
-## 2. Who they are
+For an empty folder, ask the language select instead: "Which language do you wanna learn?" with
+3 or 4 options, a language the folder name suggests first. Follow with a project select ("What
+do you wanna build with <language>?", 3 or 4 types that fit it, plus **Not sure yet, just learn
+the language**) only if the answer is a language. Keep the answer as the seed of the goal: step 4
+narrows it and must not ask it again.
 
-One call, four questions. Write the level options as concrete statements about the topic, never
-a 1-to-10 rating. Example for Python:
+Be suspicious of an answer that does not fit the folder (Python in a Java repo, a topic
+unrelated to what they were doing). Ask one confirming select naming both sides: **Learn
+<their answer> anyway** / **Learn <what the folder suggests> instead** / Other. A select needs
+at least 2 options.
+
+From here on, every question is a select or multi-select tab. Never ask in plain chat text.
+
+## 3. Everything else, in one call
+
+One `AskUserQuestion` call, four tabs, all defaults inferred from the scan and the opening
+answer. Put the inferred default first, marked "(Recommended)". Level options are concrete
+statements, never a 1-to-10 rating, and use what the scan found ("You write JS daily, Rust is
+new" rather than "I know another language"). Do not ask which languages they know: the scan
+and the Level answer set `background`.
 
 | Header | Question | Options |
 |---|---|---|
-| Level | Which sounds most like you? | I have never written code; I know another language; I can write small scripts but get lost in bigger ones |
-| Know | Languages you already know? (multi-select) | Java, Python, JavaScript / TypeScript, C / C++ |
-| Learn | How do you like to learn? | Result first (see it run, then explain); Code first, then explain; Explanation first, then code; A mix |
-| Interests | What are you into? Optional, I use it for analogies and playground examples (multi-select, none is fine) | Games, Music, Sports, Cooking / food (movies, anime, cars... via Other) |
+| Level | Which sounds most like you? | 3 statements about the topic, inferred; the likeliest first |
+| Learn | How do you like to learn? | Result first (see it run, then explain); Code first, then explain; Explanation first, then code; A mix. Default from what the scan suggests (a coder: Result first) |
+| Yap | How much should I talk? | Minimal (Recommended): shortest replies, and I ask before going deeper on a topic; Normal: all details every time |
+| Interests | What are you into? Optional, only used for analogies and playground examples (multi-select, none is fine) | The 4 most common today, picked fresh, not always the same list (for example Gaming, Music, Sports and fitness, Movies / anime / series). "Other" adds anything else |
 
-## 3. How much to talk
-
-One question:
-
-| Header | Question | Options |
-|---|---|---|
-| Yap | How much should I talk? | Minimal (Recommended): shortest replies, and I ask before going deeper on a topic; Normal: all details every time, it yaps a lot |
+Interests are asked here and nowhere else. Never offer the list again later.
 
 Do not ask about AI use. `strict` starts as `false` (the AI writes only through
 `/giga-sensei:cook`, after you explain the idea). Mention in one line that
 `/giga-sensei:let-him-cook off` makes the AI never write source.
 
-## 4. Existing project
+## 4. Goal and roadmap
 
-If the folder is an existing project (a manifest, source files or git history) and the goal is
-about it, read the README, manifests, the layout two or three levels deep, entry points, tests
-and the last ~20 commits. Write `.learn/project.md` with `## Stack`, `## Structure`, `## Works`
-(what runs today, so teaching never breaks it) and `## Open` (in progress or missing). Show a
-3 to 5 line summary and ask: **Right** / **Something is off** / Other. Fix the file if needed.
-
-## 5. Goal and roadmap
-
-1. If they already picked a project type in step 1, start from it: offer 2 to 4 concrete
+1. If they already picked a project type in step 2, start from it: offer 2 to 4 concrete
    versions of it with different scope (for a Rust CLI: a todo list, an expense tracker, a
    file search tool). Otherwise offer 2 to 4 concrete goals of different scope, built from what
    you learned. Always add Other ("write the goal yourself"). Keep narrowing until you can state it in one sentence, then ask:
@@ -156,7 +158,7 @@ current: chapter 1
 `/giga-sensei:no-cap` adds a `Core:` (what to remember) and `Saw:` (understood quickly,
 needed more practice...) line under a chapter when it closes. `/giga-sensei:quiz` reads them.
 
-## 6. Write the profile
+## 5. Write the profile
 
 `.claude/giga-sensei.json`, keeping any other keys already there:
 
@@ -178,7 +180,7 @@ hand: `allowPaths` and `extraProtectedExtensions` (see strict mode in the README
 
 Make sure `.learn/` is in `.gitignore` (create it if needed, no duplicate line).
 
-## 7. Finish in at most 3 lines, then start
+## 6. Finish in at most 3 lines, then start
 
 - One-time tip: `/output-style` then `giga-sensei:tutor`.
 - Only if yap is `minimal`: some helpful details will be left out.
