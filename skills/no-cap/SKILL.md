@@ -47,6 +47,17 @@ Pick the mode from `$ARGUMENTS`:
 - code the learner can't explain yet: **Own it**. Ask once if unsure: "Did you write this, or
   did AI?" (**I wrote it** / **AI wrote it** / Other).
 
+## Layout
+
+Give every message and question text a shape the eye can scan, never one solid block:
+- comparing things across two or more points: a table
+- steps, a trace or anything with an order: a numbered list, sub-steps indented
+- how parts connect: a small arrow diagram in a code block
+- other sets of items: bullets
+- explaining why: short paragraphs of 2 or 3 sentences, a blank line between them
+
+In a step message, put **What**, **Why** and **How** as bold labels, each on its own paragraph.
+
 ## Teach a chapter
 
 0. **Skip offer, before teaching.** Look at the chapter against `background`, `level`, the

@@ -13,6 +13,15 @@ Use the `AskUserQuestion` tool (load it with ToolSearch first if it is not avail
 adds an "Other" choice for free text, so the learner can always type their own answer. If it is
 unavailable, fall back to short numbered lists.
 
+## Layout
+
+Give every message and question text a shape the eye can scan, never one solid block:
+- comparing things across two or more points: a table
+- steps, chapters or anything with an order: a numbered list, sub-steps indented
+- how parts connect: a small arrow diagram in a code block
+- other sets of items: bullets
+- explaining why: short paragraphs of 2 or 3 sentences, a blank line between them
+
 ## 0. Existing state
 
 - If `.giga-sensei/ROADMAP.md` has `status: approved`, show a one-line summary (topic, chapter k/N)
