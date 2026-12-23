@@ -36,7 +36,7 @@ everyone says yes. Ask them to show it:
 
 - They explain, write pseudocode or predict: compare it with the real idea. Right enough: go to
   step 3. Gap: ask one question that points at it, or teach only the missing piece, then ask
-  them to say it back in one sentence, or as a multiple-choice question with one correct option.
+  them to say it back in one typed sentence.
 - **No idea:** teach only what is missing (name the concept, compare with a language they know,
   one tiny standalone example with other names), then ask them to say it back.
 - **Just do it:** go to step 3, and log the chunk as `understood: no` in step 5. Do not lecture.
@@ -49,7 +49,7 @@ in the project's style. Write only what was asked.
 ## 4. Trace
 
 Ask one question that needs understanding of what you wrote: predict an output, or what happens
-on an edge case. A select is fine. Explain briefly if they miss.
+on an edge case. They type the answer. Explain briefly if they miss.
 
 ## 5. Log it
 

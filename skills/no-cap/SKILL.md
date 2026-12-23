@@ -68,7 +68,7 @@ In a step message, put **What**, **Why** and **How** as bold labels, each on its
    Never offer on chapter 1, which is the visible win, or on a `Project` chapter's `Adds:` piece.
    On **Skip**, prove it, do not take it on faith:
    - Ask 2 or 3 questions on the chapter's core ideas (predict the output, find the bug, what
-     is wrong with this claim), at least one in plain text. These come from the chapter's
+     is wrong with this claim), as in "Asking check questions". These come from the chapter's
      `Play:` and what it would teach, not recall of definitions.
    - All right: confirm the skip was justified, since the chapter would not have taught them
      anything new. Tick it in `ROADMAP.md` with `Saw: already knew it, skipped after check`, set
@@ -78,7 +78,9 @@ In a step message, put **What**, **Why** and **How** as bold labels, each on its
      of step 6.
    Then continue with the next chapter's step 0 the same way.
 1. Say the chapter's number, title and goal, and why it is needed for the roadmap goal. Split
-   the chapter into 3 to 5 steps and list them in one line. Stop there and ask to start.
+   the chapter into 3 to 5 steps, shown as a numbered list. Do not ask whether to start: teach
+   step 1 in the same message. Only when step 0 offers a skip, stop at that select (its question
+   text holds the title and the step list), and start step 1 as soon as they pick to learn it.
 2. **One step per message.** Start every step message with its title and position, for example
    `Step 2/3 · How Claude Code finds the parts`. In every menu, name the next step by number and
    title ("Next: step 3, where the plugin's files live"), never just "next". Each message has up to three parts, skipping any that do not apply:
@@ -92,7 +94,7 @@ In a step message, put **What**, **Why** and **How** as bold labels, each on its
      version, improve one step at a time.
    Then ask one short question, only if the step is not obvious (skip it for plain facts),
    and **wait for the answer**. Never send the next step before they answer. Build each step
-   on the last. See "Choosing the question type" below for select or plain text.
+   on the last. This question is typed, see "Choosing the question type" below.
 3. Name the concept so they can search it later. When a step is non-obvious (a flow, a
    lifecycle, how parts connect), occasionally ask with a select whether they want a visual
    (**Yes, make a visual** / **No, keep going**, topic named in the question text), at most
@@ -103,7 +105,8 @@ In a step message, put **What**, **Why** and **How** as bold labels, each on its
    the `Adds:` piece becomes a task the learner writes themselves in the project, after the
    `Play:` exercise. Review it with `/giga-sensei:roast`. Never write it for them.
 6. **Check before closing.** Ask 2 or 3 questions on the core ideas that need understanding,
-   not recall: predict the output, find the bug, say what is wrong with a claim. On a miss,
+   not recall: predict the output, find the bug, say what is wrong with a claim, asked as in
+   "Asking check questions". On a miss,
    explain another way and ask a fresh one. Then tick the chapter in `ROADMAP.md`, add
    `Core:` and `Saw:` under it, and set `current`. Every second chapter, or when the check showed
    a shaky spot, also offer with a select: **Test it with /play** / **Skip** / Other (for
@@ -111,14 +114,19 @@ In a step message, put **What**, **Why** and **How** as bold labels, each on its
 
 ### Choosing the question type
 
-- **Use a select** (`AskUserQuestion`) for recognition questions: "which file holds X?", "what
-  does this output?", "which claim is wrong?", and for dive deeper or next step. Make wrong
-  options common misconceptions, not silly ones. Put all the context in the question text and
-  in each option's `preview`: the learner may not see your chat text while the dialog is open.
-- **Use plain text** for questions that make them produce something: "explain it in your own
-  words", "what breaks if X moves?", "how would you fix this?", "predict the value after step 3".
-  Options would leak the answer, and picking from a list is easier than producing one.
-- When unsure, use plain text. At least one check question per chapter must be plain text.
+- **Typed (plain text) is the default** for anything that tests understanding: "explain it in
+  your own words", "what breaks if X moves?", "how would you fix this?", "predict the value
+  after step 3". Producing an answer is how they get better, and options would leak it.
+- **Use a select** (`AskUserQuestion`) for choices (dive deeper or next step, skip, visual), and
+  now and then for quick recognition ("which file holds X?"). Make wrong options common
+  misconceptions, not silly ones. Put all the context in the question text and in each option's
+  `preview`: the learner may not see your chat text while the dialog is open.
+
+### Asking check questions
+
+Ask them together, not one per turn: at most one select, and at least two typed, as a numbered
+list in one message they answer in one reply. Ask the select first, so its options cannot give
+away a typed answer.
 
 ## Read code
 

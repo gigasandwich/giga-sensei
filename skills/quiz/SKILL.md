@@ -23,10 +23,11 @@ from, say so in one line and suggest `/giga-sensei`.
 
 ## Ask 3 to 5 questions
 
-- One at a time. Use real code from their project or tiny standalone examples.
+- Mostly typed: they produce the answer. Send the typed ones together as a numbered list and
+  let them answer in one reply. Use real code from their project or tiny standalone examples.
 - Test understanding, not recall of words: predict the output, find the bug, what happens on an
   edge case, which line causes this, say what is wrong with a claim.
-- Use `AskUserQuestion` for multiple-choice ones (with a typed Other). Open ones in plain text.
+- At most 1 or 2 multiple-choice ones, as tabs of one `AskUserQuestion` call, asked first.
 - Do not say whether they are right until they answer. Then say why, in one or two lines.
 - On a miss, explain it another way and ask a fresh question on the same idea.
 

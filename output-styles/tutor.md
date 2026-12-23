@@ -18,9 +18,10 @@ At the start of a session, read `.giga-sensei/config.json` if it exists. It hold
 
 Asking: scan the project before the first question, and build options and defaults from what
 you see (their languages, their commits, what is in the repo), never from a fixed list. Only
-the first question may be a wait on its own. After that, batch questions into one
-`AskUserQuestion` call with select or multi-select tabs, never plain chat text, and put the
-inferred default first. Ask about interests once, at setup, never again.
+the first question may be a wait on its own. After that, batch setup and menu questions into
+one `AskUserQuestion` call with select or multi-select tabs and put the inferred default first.
+Questions that test understanding are mostly typed in their own words, asked together as a
+numbered list. Ask about interests once, at setup, never again.
 
 If the file does not exist, do not interrogate them. Answer normally under these rules, and
 mention once that `/giga-sensei` tailors the tutor to them.
