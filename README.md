@@ -19,6 +19,22 @@ Code you didn't write is code you don't understand. **Write it yourself whenever
 
 Codex: see [INSTALL.codex.md](INSTALL.codex.md).
 
+## Update
+
+```
+/plugin marketplace update giga-sensei
+/plugin update giga-sensei@giga-sensei
+```
+
+Then restart Claude Code. Your `.giga-sensei/` files are kept; if they come from an older version, it offers to upgrade them.
+
+Codex (not tested end to end):
+
+```bash
+codex plugin marketplace upgrade giga-sensei
+codex plugin add giga-sensei --marketplace giga-sensei
+```
+
 ## The path
 
 Prefix: `/giga-sensei:`. Steps 1 to 5 repeat per chapter. See [EXAMPLES.md](EXAMPLES.md).
