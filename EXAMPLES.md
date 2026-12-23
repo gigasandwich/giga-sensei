@@ -8,7 +8,7 @@ The path: `giga-sensei` → `no-cap` → `grind` → `roast` → `quiz`. `cook`,
 
 ## 1. `/giga-sensei`: say what you wanna learn
 
-Most questions are selects. Pick an option with the arrow keys, or choose the last one, **Other**, and type your own answer. One question per screen.
+Setup and menu questions are selects. Pick an option with the arrow keys, or choose the last one, **Other**, and type your own answer. After the first question, related ones share one dialog as tabs. Questions that test what you understand are mostly typed.
 
 ```
 ? What do you wanna learn?
@@ -22,7 +22,11 @@ You pick **A programming language**. With so many languages, there is no select 
 
 **You:** Python, to build a small CLI that tracks my expenses.
 
+One dialog, one tab per question (also an optional Interests tab):
+
 ```
+[Level]  Learn  Yap  Interests
+
 ? Which sounds most like you?
     I have never written code
   > I know another language (Java, JS...)
@@ -30,29 +34,26 @@ You pick **A programming language**. With so many languages, there is no select 
     Other: tell me what you've done
 ```
 
-```
-? How do you like to learn?
-    Code first, then explain
-    Explanation first, then code
-  > A mix
-    Other: tell me how you like to learn
-```
+Then the roadmap, saved to `.giga-sensei/ROADMAP.md`. Approve, drop and reorder in one go:
 
 ```
-? Goal, in one sentence: "Build an expense-tracking CLI in Python that saves to a file."
-  > Yes, that's it
-    Close, but let me reword it
-    Other: write the goal yourself
-```
+[Roadmap]  Drop 1-4  Drop 5-7  Order
 
-Then the roadmap, saved to `.giga-sensei/ROADMAP.md`:
-
-```
-? Roadmap: approve it, or change it?
+? Goal: an expense-tracking CLI in Python that saves to a file.
+  1. Values and types
+  2. Control flow
+  ...
   > Approve
-    Remove a chapter
-    Add something
-    Other: tell me what to change
+    Add or change something
+```
+
+```
+Roadmap  Drop 1-4  [Drop 5-7]  Order
+
+? Tick chapters to drop (none keeps all)
+  [ ] 5. Files and JSON
+  [x] 6. Classes
+  [ ] 7. Build: the CLI
 ```
 
 - [ ] 1. Values and types (required): read input, do arithmetic, print
@@ -148,15 +149,11 @@ You pick **No idea, teach me**.
 
 **AI:** Only the missing piece: JSON is text, so `dump` turns the dict into text and writes it. `load` reads the text and rebuilds the dict. One catch: keys always come back as strings.
 
-```
-? Say it back: what does load give you for {1: "a"}?
-    {1: "a"}
-  > {"1": "a"}
-    An error
-    Other: write your answer
-```
+**AI:** Say it back: what does `load` give you for `{1: "a"}`, and why?
 
-You pick the second one. Correct, and the AI writes the code now, with a comment on each block.
+**You:** `{"1": "a"}`, JSON keys are always strings.
+
+Correct, and the AI writes the code now, with a comment on each block.
 
 If you'd picked **Just do it** at the gate, it would have written it anyway and logged the chunk as `ai-written · understood: no`.
 
