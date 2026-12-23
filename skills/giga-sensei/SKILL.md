@@ -101,8 +101,9 @@ Do not ask about AI use. `strict` starts as `false` (the AI writes only through
 1. If they already picked a project type in step 2, start from it: offer 2 to 4 concrete
    versions of it with different scope (for a Rust CLI: a todo list, an expense tracker, a
    file search tool). Otherwise offer 2 to 4 concrete goals of different scope, built from what
-   you learned. Always add Other ("write the goal yourself"). Keep narrowing until you can state it in one sentence, then ask:
-   **Yes, that's it** / **Close, let me reword it** / Other.
+   you learned. Always add Other ("write the goal yourself"). Make each option a full one-sentence
+   goal, and put any other open point about scope in a second tab of the same call. Do not ask
+   them to confirm the goal: the roadmap approval shows it, and they can change it there.
 2. Ground the roadmap: if you can search the web, look for existing learning paths and the
    official docs for the goal. List the sources under `## References`.
 3. Plan backward from the goal: what must they know to reach it, then to learn that, until it
@@ -136,12 +137,21 @@ Do not ask about AI use. `strict` starts as `false` (the AI writes only through
 4. Save the draft to `.giga-sensei/ROADMAP.md` with `status: draft` first, so the learner can open it.
    Warn first, in one line, both in chat and at the top of the question text: some foundations
    are needed to build this project, so the first chapters practice them before the project
-   itself. Then ask: **Approve** / **Remove a chapter** / **Add something** / Other. The learner often
-   sees only the question dialog, not your chat text before it. So the question text itself must
-   list the chapters, and every option (Approve, Remove, Add) must carry the full list in its
-   `preview`, because the preview only shows on the focused option. Never
-   rely on a message sent before the question. If they pick Remove or Add, ask a follow-up
-   question that names the chapters. Revise until approved, then set `status: approved`.
+   itself. Then settle it in one `AskUserQuestion` call, so removing and reordering need no
+   follow-up questions:
+
+   | Tab | Type | Options |
+   |---|---|---|
+   | Roadmap | select | **Approve** / **Add or change something** (they type it in Other) |
+   | Drop (1 or 2 tabs) | multi-select | the chapters by number and title, 2 to 4 per tab (5 chapters: 3 + 2). The question says ticking none keeps all |
+   | Order | select | **Keep this order** (Recommended) / **Foundations first, then project** ; to reorder they type numbers in Other, like `3,1,2` |
+
+   The learner often sees only the question dialog, not your chat text before it. So the first
+   question's text must hold the goal and the chapters as a numbered list, and its options carry
+   the same list in `preview`, because the preview only shows on the focused option. Never
+   rely on a message sent before the question. No ticks, order kept and **Approve** means set
+   `status: approved`. Otherwise apply the changes, say in one line what a dropped `(required)`
+   chapter or a new order would break, and show the revised list once for approval.
 
 Write `.giga-sensei/ROADMAP.md`:
 
